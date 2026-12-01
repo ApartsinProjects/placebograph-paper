@@ -1351,14 +1351,15 @@ firms about as well (<span class="math inline">\(-0.0023\)</span>,
 class="math inline">\(-\)</span>0.0171, <span
 class="math inline">\(-\)</span>0.0041]), survives a Benjamini-Hochberg
 correction over all twelve density comparisons (<span
-class="math inline">\(q=0.017\)</span>). Averaging over large industry
-blocks blurs the differences between the firms inside them. RT-GCN on
-NASDAQ, which uses a dense graph combining industry and Wikidata
-relations, matches every placebo, including the graph without cross-firm
-links: the time-aware relation weighting adds no forecasting value with
-the real relations, with random ones, or with none. With seeds resampled
-and the family corrected for multiple testing, no comparison with a
-structure-matched placebo is significant.</p>
+class="math inline">\(q=0.017\)</span>). This locates the cost in the
+large industry blocks, where each firm’s representation is averaged over
+many others. RT-GCN on NASDAQ, which uses a dense graph combining
+industry and Wikidata relations, matches every placebo, including the
+graph without cross-firm links: the time-aware relation weighting adds
+no forecasting value with the real relations, with random ones, or with
+none. With seeds resampled and the family corrected for multiple
+testing, no comparison with a structure-matched placebo is
+significant.</p>
 <h4 id="nasdaq-and-its-linked-firms">NASDAQ and its linked firms</h4>
 <p>The smallest raw <span class="math inline">\(p\)</span>-value among
 these comparisons, NASDAQ against the correlation-matched placebo
