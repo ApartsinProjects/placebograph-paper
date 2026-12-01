@@ -16,8 +16,8 @@ Graph-based stock forecasters report gains from links between firms, such as sha
 Comments:
 21 pages, 2 figures, 22 tables
 
-Primary category: q-fin.ST (Statistical Finance)
-Cross-list: cs.LG (Machine Learning), stat.AP (Applications)
+Primary category: cs.LG (Machine Learning)
+Cross-list: q-fin.ST (Statistical Finance), stat.ML (Machine Learning)
 
 JEL classes: C53, C12, G17
 
