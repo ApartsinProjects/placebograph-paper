@@ -1323,17 +1323,25 @@ class="math inline">\(0.004\)</span>). The real blocks group firms that
 move together and the shuffled blocks do not: over the training period
 the mean pairwise correlation of daily returns is 0.226 within
 industries and 0.207 within shuffled blocks, and net of the market
-factor 0.089 against 0.000. On NYSE, then, aggregating over
-industry-shaped blocks costs accuracy, and it costs much more when the
-blocks hold arbitrary firms: the industry membership carries information
-relative to an arbitrary membership of the same shape, yet the industry
-graph as a whole adds nothing over a graph without cross-firm links. A
-random placebo alone would have missed the first half of that statement,
-and a comparison with the no-graph model alone the second. A
-forecast-encompassing regression agrees: on NYSE the real-graph forecast
-carries weight beyond the label-permuted forecast (<span
-class="math inline">\(t=3.1\)</span>) and none beyond the random-graph
-forecast (Appendix, Table <a href="#tab:encompass"
+factor 0.089 against 0.000. Shuffling only part of the firms shows the
+dependence on membership directly: over seeds 0 to 9 the mean rank IC
+falls from 0.0045 with the real graph to <span
+class="math inline">\(-0.0017\)</span> with a quarter of the firms
+shuffled, <span class="math inline">\(-0.0021\)</span> with half, <span
+class="math inline">\(-0.0055\)</span> with three quarters and <span
+class="math inline">\(-0.0047\)</span> with all, and the real graph’s
+advantage at the three partial levels is 0.0062 (95% CI [0.0015,
+0.0128]), 0.0067 ([0.0017, 0.0120]) and 0.0100 ([0.0045, 0.0165]). On
+NYSE, then, aggregating over industry-shaped blocks costs accuracy, and
+it costs much more when the blocks hold arbitrary firms: the industry
+membership carries information relative to an arbitrary membership of
+the same shape, yet the industry graph as a whole adds nothing over a
+graph without cross-firm links. A random placebo alone would have missed
+the first half of that statement, and a comparison with the no-graph
+model alone the second. A forecast-encompassing regression agrees: on
+NYSE the real-graph forecast carries weight beyond the label-permuted
+forecast (<span class="math inline">\(t=3.1\)</span>) and none beyond
+the random-graph forecast (Appendix, Table <a href="#tab:encompass"
 data-reference-type="ref" data-reference="tab:encompass">19</a>). Under
 the strict split the effect is smaller: with the validation period held
 out of every training window, the gap over the same ten seeds falls from
