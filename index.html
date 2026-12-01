@@ -1340,12 +1340,25 @@ data-reference="tab:draws">12</a>).</p>
 discussed below differs from the real graph after correction; the raw
 intervals against the graph without cross-firm links and the no-graph
 base model lie below zero (<span class="math inline">\(q=0.10\)</span>).
-RT-GCN on NASDAQ, which uses a dense graph combining industry and
-Wikidata relations, matches every placebo, including the graph without
-cross-firm links: the time-aware relation weighting adds no forecasting
-value with the real relations, with random ones, or with none. With
-seeds resampled and the family corrected for multiple testing, no
-comparison with a structure-matched placebo is significant.</p>
+The cost is concentrated among densely linked firms: split at the median
+real-graph degree (29 links), the real graph ranks the 862 densely
+linked firms worse than the graph without cross-firm links by 0.0131 in
+rank IC (95% CI [<span class="math inline">\(-\)</span>0.0188, <span
+class="math inline">\(-\)</span>0.0075]) and the 875 sparsely linked
+firms about as well (<span class="math inline">\(-0.0023\)</span>,
+[<span class="math inline">\(-\)</span>0.0065, 0.0025]); the contrast,
+<span class="math inline">\(-0.0108\)</span> ([<span
+class="math inline">\(-\)</span>0.0171, <span
+class="math inline">\(-\)</span>0.0041]), survives a Benjamini-Hochberg
+correction over all twelve density comparisons (<span
+class="math inline">\(q=0.017\)</span>). Averaging over large industry
+blocks blurs the differences between the firms inside them. RT-GCN on
+NASDAQ, which uses a dense graph combining industry and Wikidata
+relations, matches every placebo, including the graph without cross-firm
+links: the time-aware relation weighting adds no forecasting value with
+the real relations, with random ones, or with none. With seeds resampled
+and the family corrected for multiple testing, no comparison with a
+structure-matched placebo is significant.</p>
 <h4 id="nasdaq-and-its-linked-firms">NASDAQ and its linked firms</h4>
 <p>The smallest raw <span class="math inline">\(p\)</span>-value among
 these comparisons, NASDAQ against the correlation-matched placebo
