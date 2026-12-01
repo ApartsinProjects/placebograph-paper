@@ -51,7 +51,7 @@ Abstract:
 Graph-based stock forecasters report gains from links between firms, such as shared industries or business concepts, yet comparisons with sequence-only baselines cannot separate the value of the specific links from the architecture that processes them. We propose a placebo-graph test for this attribution. The forecaster is retrained with placebo graphs that keep the real graph&#x27;s number of links but scramble which firms are linked, or keep its whole topology and shuffle the firms. The paired difference in daily rank correlation is estimated over training seeds and test days. We apply the test to three published models: RSR on NYSE and NASDAQ, HIST on CSI300 and RT-GCN on NASDAQ. The real graph forecasts no better than a random graph in any of these four cells, and no better than the same model without graph links. HIST, the one model that gains over its sequence-only base (0.012 in daily rank correlation), keeps at least three quarters of that gain with a random graph, on two test windows and two stock universes. On NYSE, shuffling firm labels within the graph&#x27;s topology lowers accuracy, an indication that link identity matters given the graph&#x27;s shape. In a planted-signal experiment, one model converts a strong neighbour signal into a detectable gain, while two others do not learn it at any strength; the test bounds the gain a model draws from its graph, not the information the graph holds. The test is cheap and model-agnostic: a routine check of whether the links of a relational input add predictive value.
 
 Comments:
-21 pages, 2 figures, 22 tables
+20 pages, 2 figures, 22 tables
 
 Primary category: cs.LG (Machine Learning)
 Cross-list: q-fin.ST (Statistical Finance), stat.ML (Machine Learning)
@@ -1324,12 +1324,13 @@ move together and the shuffled blocks do not: over the training period
 the mean pairwise correlation of daily returns is 0.226 within
 industries and 0.207 within shuffled blocks, and net of the market
 factor 0.089 against 0.000. Shuffling only part of the firms shows the
-dependence on membership directly: over seeds 0 to 9 the mean rank IC
-falls from 0.0045 with the real graph to <span
-class="math inline">\(-0.0017\)</span> with a quarter of the firms
-shuffled, <span class="math inline">\(-0.0021\)</span> with half, <span
+dependence on membership directly: over seeds 0 to 9 the mean rank IC is
+0.0045 with the real graph, <span class="math inline">\(-0.0017\)</span>
+with a quarter of the firms shuffled, <span
+class="math inline">\(-0.0021\)</span> with half, <span
 class="math inline">\(-0.0055\)</span> with three quarters and <span
-class="math inline">\(-0.0047\)</span> with all, and the real graph’s
+class="math inline">\(-0.0047\)</span> with all, so most of the loss
+appears once a quarter of the firms are misplaced; the real graph’s
 advantage at the three partial levels is 0.0062 (95% CI [0.0015,
 0.0128]), 0.0067 ([0.0017, 0.0120]) and 0.0100 ([0.0045, 0.0165]). On
 NYSE, then, aggregating over industry-shaped blocks costs accuracy, and
@@ -1377,7 +1378,12 @@ class="math inline">\(-\)</span>0.0024, 0.0019]), a label-permuted one
 (<span class="math inline">\(-0.0004\)</span>, [<span
 class="math inline">\(-\)</span>0.0042, 0.0027]) and the graph without
 concept links (<span class="math inline">\(-0.0007\)</span>, [<span
-class="math inline">\(-\)</span>0.0037, 0.0022]).</p>
+class="math inline">\(-\)</span>0.0037, 0.0022]). The symmetric 90%
+bound on real minus random is <span
+class="math inline">\(\pm0.0018\)</span> in the earlier window and <span
+class="math inline">\(\pm0.0020\)</span> on CSI100, 12% and 22% of the
+gain there, so a random concept graph retains at least three quarters of
+HIST’s gain in each replication.</p>
 <h2 id="sec:poscontrol">The positive control</h2>
 <p>Figure <a href="#fig:dose" data-reference-type="ref"
 data-reference="fig:dose">2</a> and Table <a href="#tab:plant"
