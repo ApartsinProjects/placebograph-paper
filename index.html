@@ -37,21 +37,21 @@ thead th{border-bottom:2px solid var(--fg)}
 such as shared industries or business concepts, yet comparisons with
 sequence-only baselines cannot separate the value of the specific links
 from the architecture that processes them. We propose a placebo-graph
-test for this attribution: the forecaster is retrained with placebo
+test for this attribution. The forecaster is retrained with placebo
 graphs that keep the real graph’s number of links but scramble which
-firms are linked, or keep its whole topology and shuffle the firms, and
-the paired difference in daily rank correlation is estimated over
-training seeds and test days. Across three published models in four
-model-market cells, the real graph forecasts no better than a random
-graph in any cell, and no better than the same model without graph
-links. The one model that gains over its sequence-only base, by 0.012 in
-daily rank correlation, keeps at least three quarters of that gain with
-a random graph, on two test windows and two stock universes. In one
-cell, shuffling firm labels within the graph’s topology lowers accuracy,
-an indication that link identity matters given the graph’s shape; the
-effect is smaller under a stricter training split. A planted-signal
-experiment shows that one model converts a strong neighbour signal into
-a detectable gain, while two others do not learn it at any strength; the
+firms are linked, or keep its whole topology and shuffle the firms. The
+paired difference in daily rank correlation is estimated over training
+seeds and test days. We apply the test to three published models: RSR on
+NYSE and NASDAQ, HIST on CSI300 and RT-GCN on NASDAQ. The real graph
+forecasts no better than a random graph in any of these four cells, and
+no better than the same model without graph links. HIST, the one model
+that gains over its sequence-only base (0.012 in daily rank
+correlation), keeps at least three quarters of that gain with a random
+graph, on two test windows and two stock universes. On NYSE, shuffling
+firm labels within the graph’s topology lowers accuracy, an indication
+that link identity matters given the graph’s shape. In a planted-signal
+experiment, one model converts a strong neighbour signal into a
+detectable gain, while two others do not learn it at any strength; the
 test bounds the gain a model draws from its graph, not the information
 the graph holds. The test is cheap and model-agnostic: a routine check
 of whether the links of a relational input add predictive value.</p>
@@ -94,20 +94,21 @@ placebo that keeps its number of links, and in one variant every firm’s
 number of links, but scrambles which firms are linked. If the real graph
 does not beat such a placebo, the model’s gain cannot be attributed to
 the specific relations it was given.</p>
-<p>This paper introduces PlaceboGraph, a validation protocol built on
-that comparison. A forecaster is retrained under a family of placebo
-graphs, each preserving a different property of the real graph: the
-number of links, every firm’s number of links, the training-period
+<p>This paper introduces the placebo-graph test, a validation protocol
+built on that comparison. A forecaster is retrained under a family of
+placebo graphs, each preserving a different property of the real graph:
+the number of links, every firm’s number of links, the training-period
 co-movement structure, the entire topology with firm labels shuffled, or
 none of the structure (uniform mixing across all firms, or no cross-firm
 links at all). The real graph’s advantage over each placebo is estimated
 with seeds paired across conditions and a block bootstrap over test
 days, and the family of comparisons is corrected for multiple testing.
 Which placebo closes the gap diagnoses what the graph contributes.</p>
-<p>We apply the protocol to three published models on the authors’ data
-and code (RSR in a PyTorch port verified against the original), each
-first reproduced: the Relational Stock Ranking model of <span
-class="citation" data-cites="feng2019temporal">Feng et al. (<a
+<p>We apply the protocol to three published models on the data and code
+released by their authors (RSR in a PyTorch port verified against the
+original), each first run in its published configuration: the Relational
+Stock Ranking model of <span class="citation"
+data-cites="feng2019temporal">Feng et al. (<a
 href="#ref-feng2019temporal" role="doc-biblioref">2019</a>)</span> on
 NYSE and NASDAQ with industry and Wikidata relations, HIST <span
 class="citation" data-cites="xu2021hist">(<a href="#ref-xu2021hist"
@@ -123,21 +124,22 @@ real graph adds nothing over the same model without cross-firm links, so
 there is no relational gain to attribute, with the curated links or with
 random ones. HIST is the one model that gains over its sequence-only
 base (0.012 in daily rank correlation), and the placebo test attributes
-that gain: a random concept graph retains it (real minus random 0.0000,
-equivalence bound <span class="math inline">\(\pm0.0020\)</span>, 17% of
-the gain), on the published test period and on a second, earlier one,
-and removing HIST’s learned hidden-concept module shows that the
-architecture alone and pooling over any grouping of stocks account for
-it. For RSR on NYSE the reproduced model has a rank correlation of
-0.004, and the industry graph does not improve on the model without
-cross-firm links. A placebo that shuffles firm labels while keeping the
-graph’s entire topology ties the real graph in the other three cells and
-forecasts worse than it on NYSE (by 0.009, <span
-class="math inline">\(q=0.011\)</span>): given the block structure of
-the industry graph, the true membership beats an arbitrary one, which
-the random placebo, by also flattening the topology, does not show. The
-effect falls by about two fifths and loses significance under a stricter
-training split, so we report it as an indication.</p>
+that gain: a random concept graph retains at least three quarters of it
+(real minus random 0.0000, equivalence bound <span
+class="math inline">\(\pm0.0020\)</span>), on the published test period,
+on a second, earlier one and on a second stock universe, and removing
+HIST’s learned hidden-concept module shows that the architecture alone
+and pooling over any grouping of stocks account for it. For RSR on NYSE
+the reproduced model has a rank correlation of 0.004, and the industry
+graph does not improve on the model without cross-firm links. A placebo
+that shuffles firm labels while keeping the graph’s entire topology ties
+the real graph in the other three cells and forecasts worse than it on
+NYSE (by 0.009, <span class="math inline">\(q=0.011\)</span>): given the
+block structure of the industry graph, the true membership beats an
+arbitrary one, which the random placebo, by also flattening the
+topology, does not show. Section <a href="#sec:results"
+data-reference-type="ref" data-reference="sec:results">5</a> reports how
+this effect varies with the training split.</p>
 <p>A null result is only informative if the test can detect an effect.
 We therefore plant a relational signal into the returns of every market,
 built from each firm’s real-graph neighbours and orthogonal to the
@@ -145,18 +147,18 @@ firm’s own inputs, and rerun the placebo family. RSR converts a strong
 planted signal into a detectable gain, both a signal built from its own
 embeddings and a lead-lag signal built from neighbours’ returns; a
 signal half as strong is not detected, and HIST and RT-GCN, trained with
-their published recipes, do not learn the planted signal at all. The
-audit therefore bounds the gain that a model draws from its graph, not
-the information the graph holds, and we report for every cell the
-smallest advantage the test detects with 80% power.</p>
+their published recipes, do not learn the planted signal at all. We
+report for every cell the smallest advantage the test detects with 80%
+power.</p>
 <p>The contributions are: (i) a model-agnostic placebo-graph protocol
-with paired inference, a diagnosis rule and an open implementation; (ii)
-a reproduction-first audit of three published relational stock
-forecasters across three markets; (iii) a planted-signal control that
-makes the equivalence results interpretable and separates graphs without
-usable information from models that do not learn relational signal; and
-(iv) equivalence bounds and minimum detectable effects for every cell,
-which state what the audit excludes and what it cannot resolve.</p>
+with paired inference, a diagnosis rule and a released implementation;
+(ii) an audit of three published relational stock forecasters, each run
+from its released code and data, in four model-market cells across three
+markets; (iii) a planted-signal control that makes the equivalence
+results interpretable and separates graphs without usable information
+from models that do not learn relational signal; and (iv) equivalence
+bounds and minimum detectable effects for every cell, which state what
+the audit excludes and what it cannot resolve.</p>
 <h1 id="sec:related">Related work</h1>
 <h4 id="relational-stock-forecasting">Relational stock forecasting</h4>
 <p><span class="citation" data-cites="feng2019temporal">Feng et al. (<a
@@ -204,9 +206,9 @@ placebo graph with the real graph’s size and shape. <span
 class="citation" data-cites="niu2024evaluating">Niu et al. (<a
 href="#ref-niu2024evaluating" role="doc-biblioref">2024</a>)</span>
 evaluate financial relation graphs before any model is trained, by how
-well a graph explains past co-movement; PlaceboGraph instead tests
-whether a trained forecaster uses its graph, by retraining it under
-placebos. A practitioner blog analysis of graph models for equity
+well a graph explains past co-movement; the placebo-graph test instead
+checks whether a trained forecaster uses its graph, by retraining it
+under placebos. A practitioner blog analysis of graph models for equity
 returns <span class="citation" data-cites="bsic2026network">(<a
 href="#ref-bsic2026network" role="doc-biblioref">Bocconi Students
 Investment Club (BSIC) 2026</a>)</span> reports a single random-graph
@@ -255,10 +257,10 @@ role="doc-biblioref">Attali et al. 2024</a>)</span>, following the
 degree-preserving swap of <span class="citation"
 data-cites="maslov2002specificity">Maslov and Sneppen (<a
 href="#ref-maslov2002specificity" role="doc-biblioref">2002</a>)</span>.
-PlaceboGraph differs from this work in four respects: a property-indexed
-family of placebos including correlation-matched graphs, paired
-inference over time and seeds, a diagnosis rule, and an audit of
-published forecasters run with their own code and data.</p>
+The placebo-graph test differs from this work in four respects: a
+property-indexed family of placebos including correlation-matched
+graphs, paired inference over time and seeds, a diagnosis rule, and an
+audit of published forecasters run with their own code and data.</p>
 <h4 id="forecast-evaluation-and-reproducibility">Forecast evaluation and
 reproducibility</h4>
 <p>Our secondary analyses use standard forecast-comparison tools: the
@@ -1300,10 +1302,10 @@ data-reference="tab:encompass">19</a>). Under the strict split the
 effect is smaller: with the validation period held out of every training
 window, the gap over the same ten seeds falls from 0.0092 (95% CI
 [0.0028, 0.0165]) to 0.0052 ([<span
-class="math inline">\(-\)</span>0.0015, 0.0120]), the same sign and no
-longer distinguishable from zero. We therefore read it as an indication
-that industry membership matters given the block structure, in a cell
-where the model has almost no skill.</p>
+class="math inline">\(-\)</span>0.0015, 0.0120]), the same sign with an
+interval that includes zero. The result indicates that industry
+membership matters given the block structure, in a cell where the model
+has almost no skill.</p>
 <h4 id="a-second-test-window-and-a-second-universe">A second test window
 and a second universe</h4>
 <p>Each cell has one published test period. For HIST, the one model with
@@ -1420,7 +1422,7 @@ keeps a rank IC of 0.037 under both graphs (real minus random <span
 class="math inline">\(-0.0001\)</span>, [<span
 class="math inline">\(-\)</span>0.0025, 0.0027], five seeds). These
 models, trained with their published recipes, do not learn a
-neighbour-mean lead-lag signal of this form at any strength we tried,
+neighbour-mean lead-lag signal of this form at any tested strength,
 although it exists in the data and runs along their own graph: their
 graph channel does not transmit such a signal, so placebo equivalence
 for them shows that the trained model does not use this kind of
@@ -1762,8 +1764,8 @@ detects with 80% power at the 5% level (2.8 bootstrap standard errors).
 A margin has to be judged against the skill there is to attribute, so we
 scale it to each cell and call the real graph equivalent to a placebo
 when <span class="math inline">\(\delta_{\min}\)</span> is below a tenth
-of the model’s rank IC. The 10% threshold is a reporting convention
-chosen after the results; the table gives <span
+of the model’s rank IC. The 10% threshold is a reporting convention that
+was not pre-specified; the table gives <span
 class="math inline">\(\delta_{\min}\)</span> for every comparison, so
 any other margin can be applied.</p>
 <p>Against the random placebo the real graph’s advantage lies within
@@ -1983,21 +1985,19 @@ and Section <a href="#sec:poscontrol" data-reference-type="ref"
 data-reference="sec:poscontrol">5.2</a> shows that whether a model can
 use such information depends on the model. Industry, Wikidata and
 concept relations are cheap to collect, so their equivalence to placebos
-is not a cost argument; it is an argument about attribution and about
-where modelling effort pays off.</p>
+bears on attribution and on where modelling effort pays off.</p>
 <h4 id="recommendations">Recommendations</h4>
 <p>We recommend that relational forecasting papers report, alongside the
 sequence-only baseline, a random placebo and a label-permutation placebo
 with paired intervals, and the overlap of every other placebo with the
-real graph, and that reviewers ask for them. The two placebos answer
-different questions: whether the links beat chance links, and whether,
-given the graph’s shape, the right firms sit at its nodes. The protocol
-requires no change to the model, only a different graph file and the
-same training script, and its cost is a small multiple of the original
-experiment: the main RSR grid (280 training runs of 15 minutes each on
-an NVIDIA L40S, several runs in parallel per GPU; planted-signal and
-robustness runs not included) cost about five US dollars of on-demand
-cloud computing.</p>
+real graph. The two placebos answer different questions: whether the
+links beat chance links, and whether, given the graph’s shape, the right
+firms sit at its nodes. The protocol requires no change to the model,
+only a different graph file and the same training script, and its cost
+is a small multiple of the original experiment: the main RSR grid (280
+training runs of 15 minutes each on an NVIDIA L40S, several runs in
+parallel per GPU; planted-signal and robustness runs not included) cost
+about five US dollars of on-demand cloud computing.</p>
 <h4 id="scope">Scope</h4>
 <p>The audit covers three published models in four model-market cells
 and their published test periods, with a second window and a second
@@ -3382,7 +3382,7 @@ two-stage training on the authors’ pretrained embeddings, not from any
 graph.</p>
 <h4 id="single-models">Single models</h4>
 <p>The ensemble comparison is not the one a practitioner deploys. Per
-seed (Appendix, Table <a href="#tab:dmseed" data-reference-type="ref"
+seed (Table <a href="#tab:dmseed" data-reference-type="ref"
 data-reference="tab:dmseed">22</a>), the real graph is more accurate
 than a random or degree-preserving placebo in at most 3 of 20 seeds
 (RSR) or 2 of 10 (HIST, RT-GCN) and less accurate in up to 5 of 20, with
