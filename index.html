@@ -1910,8 +1910,9 @@ href="#ref-niu2024evaluating" role="doc-biblioref">Niu et al.
 training-period correlation of market-adjusted daily returns over linked
 pairs minus over random pairs. Table <a href="#tab:graphinfo"
 data-reference-type="ref" data-reference="tab:graphinfo">7</a> reports
-both for the RSR graphs, on the real data and with the lead-lag signal
-of Section <a href="#sec:poscontrol" data-reference-type="ref"
+both for all four RSR graphs (industry and Wikidata links in each
+market), on the real data and with the lead-lag signal of Section <a
+href="#sec:poscontrol" data-reference-type="ref"
 data-reference="sec:poscontrol">5.2</a> planted, next to RSR’s observed
 real-minus-random gap <span class="math inline">\(G\)</span>. <span
 class="math inline">\(L\)</span> uses a linear model and a short input
@@ -1927,7 +1928,9 @@ co-movement of linked pairs minus random pairs (training period,
 market-adjusted). <span class="math inline">\(G\)</span>: RSR’s real
 minus random gap in daily rank IC (20 seeds, two-way bootstrap). Planted
 rows use the lead-lag signal of strength <span
-class="math inline">\(\rho\)</span>.</caption>
+class="math inline">\(\rho\)</span>. RSR was trained on the graph each
+market’s benchmark uses, so <span class="math inline">\(G\)</span> is
+not available for the other two graphs.</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Graph</th>
@@ -1963,6 +1966,22 @@ class="math inline">\(-\)</span>0.0005 [<span
 class="math inline">\(-\)</span>0.0032, 0.0017]</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">NYSE Wikidata</td>
+<td style="text-align: left;">none (real data)</td>
+<td style="text-align: right;">0.0004 [<span
+class="math inline">\(-\)</span>0.0008, 0.0015]</td>
+<td style="text-align: right;">0.087</td>
+<td style="text-align: right;">not run</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NASDAQ industry</td>
+<td style="text-align: left;">none (real data)</td>
+<td style="text-align: right;">0.0008 [<span
+class="math inline">\(-\)</span>0.0038, 0.0056]</td>
+<td style="text-align: right;">0.123</td>
+<td style="text-align: right;">not run</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">NYSE industry</td>
 <td style="text-align: left;">0.05</td>
 <td style="text-align: right;">0.0584 [0.0397, 0.0785]</td>
@@ -1989,20 +2008,21 @@ class="math inline">\(-\)</span>0.0018, 0.0034]</td>
 </table></div>
 </div>
 <p>Three regularities follow. First, the benchmark graphs carry almost
-no incremental information about future returns: <span
-class="math inline">\(L\)</span> is <span
-class="math inline">\(-0.0001\)</span> (95% CI [<span
-class="math inline">\(-\)</span>0.0021, 0.0019]) for the NYSE industry
-graph and 0.0001 for the NASDAQ Wikidata graph, two orders of magnitude
-below the planted values; and with neighbours’ 5- and 20-day returns
-added, at 5- and 20-day horizons and with gradient boosting in place of
-ridge, the real graph’s neighbour features beat no-graph, random-graph
-or label-permuted features in none of 36 comparisons. Planting a signal
-raises <span class="math inline">\(L\)</span> to 0.050 to 0.131. Second,
-<span class="math inline">\(L\)</span> and not co-movement tracks the
-forecaster’s gain. Linked NYSE firms co-move strongly (<span
-class="math inline">\(C=0.218\)</span>), yet <span
-class="math inline">\(L\)</span> and <span
+no incremental information about future returns: across the four RSR
+graphs <span class="math inline">\(L\)</span> lies between <span
+class="math inline">\(-0.0001\)</span> and 0.0008, every 95% CI lies
+within [<span class="math inline">\(-\)</span>0.004, 0.006], and the
+values are two orders of magnitude below the planted ones; and with
+neighbours’ 5- and 20-day returns added, at 5- and 20-day horizons and
+with gradient boosting in place of ridge, the real graph’s neighbour
+features beat no-graph, random-graph or label-permuted features in none
+of 36 comparisons. Planting a signal raises <span
+class="math inline">\(L\)</span> to 0.050 to 0.131. Second, <span
+class="math inline">\(L\)</span> and not co-movement tracks the
+forecaster’s gain. Linked firms co-move in all four graphs (<span
+class="math inline">\(C\)</span> from 0.082 to 0.218), and the graph
+whose firms co-move most, NYSE industry, carries no more information
+than the others: its <span class="math inline">\(L\)</span> and <span
 class="math inline">\(G\)</span> are zero; planting a signal changes
 <span class="math inline">\(C\)</span> little (by at most 0.015) and
 raises <span class="math inline">\(L\)</span>, and RSR’s gain appears
