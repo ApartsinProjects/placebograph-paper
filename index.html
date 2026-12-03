@@ -51,7 +51,7 @@ Abstract:
 Graph-based stock forecasters report gains from links between firms, such as shared industries or business concepts, yet comparisons with sequence-only baselines cannot separate the value of the specific links from the architecture that processes them. We propose a placebo-graph test for this attribution. The forecaster is retrained with placebo graphs that keep the real graph&#x27;s number of links but scramble which firms are linked, or keep its whole topology and shuffle the firms. The paired difference in daily rank correlation is estimated over training seeds and test days. We apply the test to three published models: RSR on NYSE and NASDAQ, HIST on CSI300 and RT-GCN on NASDAQ. The real graph forecasts no better than a random graph in any of these four cells, and no better than the same model without graph links. HIST, the one model that gains over its sequence-only base (0.012 in daily rank correlation), keeps at least three quarters of that gain with a random graph, on two test windows and two stock universes: its gain comes from its architecture and from pooling over stocks, not from the specific links. In a planted-signal experiment, one model converts a strong neighbour signal into a detectable gain, while two others do not learn it at any strength, although a minimal graph model learns it in their own pipelines; the test bounds the gain a model draws from its graph, not the information the graph holds. A model-free diagnostic, the incremental predictive information in neighbours&#x27; returns, is negligible for the five US benchmark graphs, although their linked firms move together, and rises when a signal is planted.
 
 Comments:
-24 pages, 2 figures, 24 tables
+24 pages, 2 figures, 25 tables
 
 Primary category: cs.LG (Machine Learning)
 Cross-list: q-fin.ST (Statistical Finance), stat.ML (Machine Learning)
@@ -511,11 +511,10 @@ links.</p>
 placebo is defined to preserve, and measure its overlap with the real
 graph (Supplement, Section <a href="#sec:supp_protocol"
 data-reference-type="ref" data-reference="sec:supp_protocol">9.1</a>).
-The random placebo shares only a chance fraction of the real links (9%
-on NYSE, 0.2% on NASDAQ, 5% for RT-GCN) and is the cleanest null; on
-graphs built from dense industry blocks the degree-preserving placebo
-keeps about three quarters of the real links, so we read it with that
-overlap in mind.</p>
+The random placebo’s overlap is also at chance level by construction (5%
+for RT-GCN), which makes it the cleanest null; in the RSR cells the
+degree-preserving placebo keeps about three quarters of the real links,
+so we read it with that overlap in mind.</p>
 <h2 id="paired-inference">Paired inference</h2>
 <p>Every condition is trained with the same <span
 class="math inline">\(S\)</span> seeds, so that seed <span
@@ -598,7 +597,7 @@ market); it does not by itself rule out correlation with the rest of
 firm <span class="math inline">\(i\)</span>’s history, so we measure
 directly how much of the planted term a model without the graph recovers
 (Supplement, Table <a href="#tab:posctrl" data-reference-type="ref"
-data-reference="tab:posctrl">17</a>). We use two sources. The first, for
+data-reference="tab:posctrl">18</a>). We use two sources. The first, for
 RSR, is a fixed random projection <span
 class="math inline">\(u_{j,t}=\langle e_{j,t}, w\rangle\)</span> of the
 representation <span class="math inline">\(e_{j,t}\)</span> that the
@@ -707,10 +706,10 @@ Benjamini-Hochberg correction.</p>
 <caption>The four model-market cells at a glance: real graph minus each
 condition in daily rank IC, with 95% two-way bootstrap intervals. Bold:
 Benjamini-Hochberg <span class="math inline">\(q&lt;0.05\)</span> within
-the cell (Table <a href="#tab:main" data-reference-type="ref"
-data-reference="tab:main">7</a> gives every placebo). The first column
-compares the real-graph model with its no-graph base model; RT-GCN has
-no separate base model.</caption>
+the cell (Supplement, Table <a href="#tab:main"
+data-reference-type="ref" data-reference="tab:main">7</a>, gives every
+placebo). The first column compares the real-graph model with its
+no-graph base model; RT-GCN has no separate base model.</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Cell</th>
@@ -794,18 +793,17 @@ uniform-mixing placebo, and RT-GCN has no separate no-graph base
 model.</figcaption>
 </figure>
 <h4 id="where-the-gains-come-from">Where the gains come from</h4>
-<p>The gains these models show over simpler baselines come from their
-architecture and training, not from their graphs. In no cell does the
-real graph beat the same model without cross-firm links, so the gains do
-not come from the number of links either: the graph machinery with
-nothing to connect forecasts as well, within the test’s resolution. On
-NASDAQ the Wikidata graph beats uniform mixing by 0.025 in rank IC
-(<span class="math inline">\(q=0.006\)</span>), while random,
-degree-preserving and correlation-matched placebos match it, and so does
-the graph without cross-firm links (<span
-class="math inline">\(-0.0005\)</span>). Uniform mixing lowers accuracy;
-sparse links, real or random, add nothing over none. On CSI300, HIST
-beats its LSTM base by 0.012 in rank IC (<span
+<p>Where a model gains over a simpler baseline, the gain comes from its
+architecture and training, not from its graph. In no cell does the real
+graph beat the same model without cross-firm links, so the gains do not
+come from the number of links either: the graph machinery with nothing
+to connect forecasts as well, within the test’s resolution. On NASDAQ
+the Wikidata graph beats uniform mixing by 0.025 in rank IC (<span
+class="math inline">\(q=0.006\)</span>), while random, degree-preserving
+and correlation-matched placebos match it, and so does the graph without
+cross-firm links (<span class="math inline">\(-0.0005\)</span>). Uniform
+mixing lowers accuracy; sparse links, real or random, add nothing over
+none. On CSI300, HIST beats its LSTM base by 0.012 in rank IC (<span
 class="math inline">\(q&lt;0.001\)</span>), yet every concept placebo,
 including the graph without concept links, retains that gain: that graph
 keeps about 80% of it. HIST’s improvement over the LSTM comes from its
@@ -819,14 +817,17 @@ href="#sec:supp_hist" data-reference-type="ref"
 data-reference="sec:supp_hist">9.5</a>).</p>
 <h4 id="robustness">Robustness</h4>
 <p>Holding the validation period strictly out of the RSR training
-windows leaves every verdict unchanged, and variation across placebo
-draws is small next to variation across training seeds (Supplement,
-Section <a href="#sec:supp_cells" data-reference-type="ref"
+windows leaves every verdict against the other placebos unchanged (the
+label-permutation placebo is discussed below), and variation across
+placebo draws is small next to variation across training seeds
+(Supplement, Section <a href="#sec:supp_cells" data-reference-type="ref"
 data-reference="sec:supp_cells">9.3</a>).</p>
 <h4 id="nyse-and-rt-gcn">NYSE and RT-GCN</h4>
 <p>On NYSE no condition other than the label-permutation placebo differs
-from the real graph after correction; the cost of the industry graph is
-concentrated in its large blocks, where each firm’s representation is
+from the real graph after correction; the raw intervals against the
+graph without cross-firm links and the base model lie below zero (<span
+class="math inline">\(q=0.10\)</span>), a cost concentrated in the
+graph’s large industry blocks, where each firm’s representation is
 averaged over many others (Supplement, Section <a href="#sec:supp_cells"
 data-reference-type="ref" data-reference="sec:supp_cells">9.3</a>).
 RT-GCN matches every placebo, including the graph without cross-firm
@@ -858,7 +859,9 @@ and a second universe</h4>
 <p>HIST’s result replicates on an earlier, non-overlapping test window
 (2014 to 2016) and on the CSI100 universe: HIST again gains over its
 LSTM base (0.015 and 0.009 in rank IC), and the real concepts tie random
-ones (0.0005 and <span class="math inline">\(-0.0001\)</span>), so a
+ones (0.0005 and <span class="math inline">\(-0.0001\)</span>; 90%
+bounds <span class="math inline">\(\pm0.0018\)</span> and <span
+class="math inline">\(\pm0.0020\)</span>, 12% and 22% of the gain), so a
 random concept graph retains at least three quarters of HIST’s gain in
 each replication (Supplement, Section <a href="#sec:supp_hist"
 data-reference-type="ref" data-reference="sec:supp_hist">9.5</a>).</p>
@@ -887,7 +890,7 @@ the validation period, reach 0.08 at <span
 class="math inline">\(\rho=0.05\)</span> and 0.15 at <span
 class="math inline">\(\rho=0.10\)</span> (Supplement, Table <a
 href="#tab:posctrl" data-reference-type="ref"
-data-reference="tab:posctrl">17</a>). RSR captures part of it: under the
+data-reference="tab:posctrl">18</a>). RSR captures part of it: under the
 real graph its predictions correlate 0.04 (<span
 class="math inline">\(\rho=0.05\)</span>) and 0.07 (<span
 class="math inline">\(\rho=0.10\)</span>) with the planted term, against
@@ -955,7 +958,8 @@ class="math inline">\(-\)</span>0.0025, 0.0027], five seeds).</p>
 model’s own pipeline (the same data, planted targets, loss, training
 loop and validation-based selection) we replace the model by a minimal
 graph model that adds a linear map of the mean neighbour representation
-to the stock’s own (Appendix). At <span
+to the stock’s own (Appendix <a href="#sec:appA"
+data-reference-type="ref" data-reference="sec:appA">8</a>). At <span
 class="math inline">\(\rho=0.30\)</span> in HIST’s pipeline it reaches a
 test rank IC of 0.265 with the real concepts (five seeds, range 0.256 to
 0.271), against 0.053 with random concepts and 0.051 for the LSTM
@@ -1291,13 +1295,15 @@ and the values are two orders of magnitude below the planted ones; and
 with neighbours’ 5- and 20-day returns added, at 5- and 20-day horizons
 and with gradient boosting in place of ridge, the real graph’s neighbour
 features beat no-graph, random-graph or label-permuted features in none
-of 36 comparisons. Planting a signal raises <span
-class="math inline">\(L\)</span> to 0.050 to 0.131. Second, <span
-class="math inline">\(L\)</span> and not co-movement tracks the
-forecaster’s gain. Linked firms co-move in all five graphs (<span
-class="math inline">\(C\)</span> from 0.082 to 0.218), and the graph
-whose firms co-move most, NYSE industry, carries no more information
-than the others: its <span class="math inline">\(L\)</span> and <span
+of 36 comparisons (Supplement, Section <a href="#sec:supp_relfeat"
+data-reference-type="ref" data-reference="sec:supp_relfeat">9.7</a>).
+Planting a signal raises <span class="math inline">\(L\)</span> to 0.050
+to 0.131. Second, <span class="math inline">\(L\)</span> and not
+co-movement tracks the forecaster’s gain. Linked firms co-move in all
+five graphs (<span class="math inline">\(C\)</span> from 0.082 to
+0.218), and the graph whose firms co-move most, NYSE industry, carries
+no more information than the others: its <span
+class="math inline">\(L\)</span> and <span
 class="math inline">\(G\)</span> are zero; planting a signal changes
 <span class="math inline">\(C\)</span> little (by at most 0.015) and
 raises <span class="math inline">\(L\)</span>, and RSR’s gain appears
@@ -1318,7 +1324,7 @@ forecast encompassing, portfolio Sharpe ratios and RSR’s published
 metrics agree with the primary test: none separates the real graph from
 the random placebo in any cell (Supplement, Section <a
 href="#sec:supp_secondary" data-reference-type="ref"
-data-reference="sec:supp_secondary">9.7</a>).</p>
+data-reference="sec:supp_secondary">9.8</a>).</p>
 <h2 id="equivalence-bounds">Equivalence bounds</h2>
 <p>Failing to reject a difference is not evidence of equivalence <span
 class="citation" data-cites="lakens2017equivalence">(<a
@@ -1327,15 +1333,12 @@ href="#ref-lakens2017equivalence" role="doc-biblioref">Lakens
 href="#tab:summary" data-reference-type="ref"
 data-reference="tab:summary">2</a> and Figure <a href="#fig:forest"
 data-reference-type="ref" data-reference="fig:forest">1</a> are read
-together with the intervals below. With ten seeds a <span
-class="math inline">\(t\)</span>-based interval widens these bounds only
-slightly (Supplement, Section <a href="#sec:supp_protocol"
-data-reference-type="ref" data-reference="sec:supp_protocol">9.1</a>).
-Table <a href="#tab:eq" data-reference-type="ref"
-data-reference="tab:eq">5</a> reports, for the structure-matched
-placebos, each model’s own rank IC, 90% two-way bootstrap intervals, the
-smallest margin <span class="math inline">\(\delta_{\min}\)</span> at
-which the two one-sided test of <span class="citation"
+together with the intervals below. Table <a href="#tab:eq"
+data-reference-type="ref" data-reference="tab:eq">5</a> reports, for the
+structure-matched placebos, each model’s own rank IC, 90% two-way
+bootstrap intervals, the smallest margin <span
+class="math inline">\(\delta_{\min}\)</span> at which the two one-sided
+test of <span class="citation"
 data-cites="schuirmann1987tost">Schuirmann (<a
 href="#ref-schuirmann1987tost" role="doc-biblioref">1987</a>)</span>
 declares equivalence, that margin as a share of the model’s rank IC, and
@@ -1357,19 +1360,23 @@ Bonferroni-adjusted interval over the four random-placebo claims the
 bounds are 13% (NASDAQ, RSR), 4% (CSI300) and 9% (RT-GCN). On NYSE the
 bound (<span class="math inline">\(\pm0.0047\)</span>) exceeds the
 model’s whole rank IC (0.004) and the MDE (0.0064) exceeds it too:
-equivalence cannot be established in the NYSE cell. The NASDAQ
-correlation-matched comparison shows the other case, a difference that
-is distinguishable from zero and negligible: its 90% interval is <span
-class="math inline">\([0.0002, 0.0022]\)</span>, which excludes zero and
-lies within 8% of the model’s rank IC. The minimum detectable advantage
-over the random placebo is 0.0035 (NASDAQ, RSR), 0.0033 (CSI300) and
-0.0033 (RT-GCN), 12%, 5% and 9% of the model’s rank IC.</p>
+equivalence cannot be established in the NYSE cell. With ten seeds a
+<span class="math inline">\(t\)</span>-based interval widens these
+bounds only slightly (Supplement, Section <a href="#sec:supp_protocol"
+data-reference-type="ref" data-reference="sec:supp_protocol">9.1</a>).
+The NASDAQ correlation-matched comparison shows the other case, a
+difference that is distinguishable from zero and negligible: its 90%
+interval is <span class="math inline">\([0.0002, 0.0022]\)</span>, which
+excludes zero and lies within 8% of the model’s rank IC. The minimum
+detectable advantage over the random placebo is 0.0035 (NASDAQ, RSR),
+0.0033 (CSI300) and 0.0033 (RT-GCN), 12%, 5% and 9% of the model’s rank
+IC.</p>
 <p>The model’s total rank IC is the generous yardstick; the stricter one
 is the gain there is to attribute. For RSR and RT-GCN on NASDAQ the real
 graph gains nothing over the same model without cross-firm links (<span
 class="math inline">\(-0.0005\)</span> and <span
-class="math inline">\(0.0008\)</span>, Table <a href="#tab:main"
-data-reference-type="ref" data-reference="tab:main">7</a>), so these
+class="math inline">\(0.0008\)</span>, Table <a href="#tab:summary"
+data-reference-type="ref" data-reference="tab:summary">2</a>), so these
 cells establish the absence of a relational gain, and placebo
 equivalence adds only that random links do no better. HIST gains 0.0115
 over its LSTM base, and against that gain the random-placebo bound of
@@ -1391,8 +1398,8 @@ holds, that margin as a share of the model’s rank IC, equivalence at a
 margin of 10% of the model’s rank IC, and the minimum detectable effect
 (MDE) of the primary test at 80% power. In the RSR cells the
 degree-preserving placebo shares three quarters of its links with the
-real graph (Table <a href="#tab:inv" data-reference-type="ref"
-data-reference="tab:inv">9</a>).</caption>
+real graph (Supplement, Table <a href="#tab:inv"
+data-reference-type="ref" data-reference="tab:inv">10</a>).</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Market</th>
@@ -1613,7 +1620,7 @@ direction and size of this look-ahead are not measured here. The test
 periods are those of the published benchmarks (2017 to 2020), and a
 leakage audit of features, targets, graphs and model selection is in the
 Supplement (Table <a href="#tab:leak" data-reference-type="ref"
-data-reference="tab:leak">10</a>).</p>
+data-reference="tab:leak">11</a>).</p>
 <h1 id="sec:conclusion">Conclusion</h1>
 <p>Placebo graphs separate what a relational forecaster learns from its
 graph from what it learns from its architecture. Applied to three
@@ -1720,7 +1727,7 @@ expected, and the targets RT-GCN is scored on equal the planted ones
 <h2 id="sec:supp_protocol">Protocol and inference details</h2>
 <p>Automated checks assert, for every generated graph, the property each
 placebo is defined to preserve (Table <a href="#tab:inv"
-data-reference-type="ref" data-reference="tab:inv">9</a>). They also
+data-reference-type="ref" data-reference="tab:inv">10</a>). They also
 measure how much of the real graph each placebo retains. The random
 placebo shares only a chance fraction of the real links (9% on NYSE,
 0.2% on NASDAQ, 5% for RT-GCN). On graphs built from dense industry
@@ -1729,15 +1736,16 @@ degree-preserving placebo keeps 77% (NYSE) and 75% (NASDAQ) of the real
 links in the RSR cells and 32% in the RT-GCN cell; for HIST it keeps 2%
 of the links in concepts with two or more stocks. HIST’s
 correlation-matched placebo keeps one true member per concept and
-retains 68% of the real links. The random placebo is the only placebo
-whose overlap with the real graph is at chance level by construction, so
-it is the cleanest null, and we read the other placebos with their
-overlap in mind. The placebos also differ in how they distribute links:
-the degree-preserving placebo keeps the real distribution (NYSE: maximum
-499, median 29), the random placebo flattens it (NYSE maximum about
-210), and the correlation-matched placebo concentrates links on highly
-co-moving firms (NYSE maximum 1,008, 11.5% of firms without links), so
-the family spans very different graph shapes.</p>
+retains 68% of the real links. The random placebo is the one
+structure-changing placebo whose overlap with the real graph is at
+chance level by construction, so it is the cleanest null, and we read
+the other placebos with their overlap in mind. The placebos also differ
+in how they distribute links: the degree-preserving placebo keeps the
+real distribution (NYSE: maximum 499, median 29), the random placebo
+flattens it (NYSE maximum about 210), and the correlation-matched
+placebo concentrates links on highly co-moving firms (NYSE maximum
+1,008, 11.5% of firms without links), so the family spans very different
+graph shapes.</p>
 <h4 id="paired-inference-in-full">Paired inference in full</h4>
 <p>Confidence intervals come from a two-way bootstrap that resamples
 seeds with replacement and, independently, contiguous ten-day blocks of
@@ -1765,10 +1773,10 @@ resamples its smallest non-zero value is 0.0004), and centred-null <span
 class="math inline">\(p\)</span>-values, block lengths of 5 and 20 days
 and a stationary bootstrap give the same verdicts (Table <a
 href="#tab:bootsens" data-reference-type="ref"
-data-reference="tab:bootsens">12</a>). The inference population is
+data-reference="tab:bootsens">13</a>). The inference population is
 training seeds, the placebo draws they carry, and test days; Table <a
 href="#tab:draws" data-reference-type="ref"
-data-reference="tab:draws">13</a> separates variation across placebo
+data-reference="tab:draws">14</a> separates variation across placebo
 draws from variation across seeds. These <span
 class="math inline">\(p\)</span>-values are adjusted with the
 Benjamini-Hochberg procedure <span class="citation"
@@ -1784,7 +1792,7 @@ market for one loss or portfolio. For RSR we report the same paired
 comparisons on the metrics of the original paper, top-<span
 class="math inline">\(k\)</span> returns and the mean reciprocal rank
 (Table <a href="#tab:pubmetrics" data-reference-type="ref"
-data-reference="tab:pubmetrics">20</a>); Sharpe-ratio comparisons use a
+data-reference="tab:pubmetrics">21</a>); Sharpe-ratio comparisons use a
 day-block bootstrap on seed-averaged portfolios.</p>
 <p>With ten seeds a <span class="math inline">\(t\)</span>-based
 interval in place of the percentile interval widens the bounds against
@@ -2218,17 +2226,19 @@ Wikidata)</td>
 </div>
 <h4 id="robustness-1">Robustness</h4>
 <p>Holding out the validation period strictly from the RSR training
-windows leaves every verdict of the full placebo family unchanged in
-both markets (ten seeds; Appendix, Table <a href="#tab:strict"
-data-reference-type="ref" data-reference="tab:strict">11</a>). Variation
-across placebo draws is small next to variation across training seeds:
-drawing five random graphs per seed changes the NYSE difference by a
-standard deviation of 0.002, against 0.006 across seeds, and averaged
-over draws the real graph’s advantage over the random placebo is 0.0019
-(95% CI [<span class="math inline">\(-\)</span>0.0048, 0.0086]) on NYSE
-and 0.0002 ([<span class="math inline">\(-\)</span>0.0021, 0.0029]) on
-NASDAQ (Table <a href="#tab:draws" data-reference-type="ref"
-data-reference="tab:draws">13</a>).</p>
+windows leaves every verdict against the other placebos unchanged in
+both markets (ten seeds; Section <a href="#sec:appendix"
+data-reference-type="ref" data-reference="sec:appendix">10</a>, Table <a
+href="#tab:strict" data-reference-type="ref"
+data-reference="tab:strict">12</a>). Variation across placebo draws is
+small next to variation across training seeds: drawing five random
+graphs per seed changes the NYSE difference by a standard deviation of
+0.002, against 0.006 across seeds, and averaged over draws the real
+graph’s advantage over the random placebo is 0.0019 (95% CI [<span
+class="math inline">\(-\)</span>0.0048, 0.0086]) on NYSE and 0.0002
+([<span class="math inline">\(-\)</span>0.0021, 0.0029]) on NASDAQ
+(Table <a href="#tab:draws" data-reference-type="ref"
+data-reference="tab:draws">14</a>).</p>
 <h4 id="nyse-and-rt-gcn-1">NYSE and RT-GCN</h4>
 <p>On NYSE no condition other than the label-permutation placebo
 discussed below differs from the real graph after correction; the raw
@@ -2270,7 +2280,7 @@ class="math inline">\(-\)</span>0.0068, 0.0083]), and against the
 correlation-matched placebo only the interval for the 893 firms without
 real neighbours, which that placebo links, excludes zero (Table <a
 href="#tab:connect" data-reference-type="ref"
-data-reference="tab:connect">18</a>). The random placebo also changes
+data-reference="tab:connect">19</a>). The random placebo also changes
 who has any neighbour: it links 85% of NASDAQ firms where the real graph
 links 13%. A placebo that rewires the real links at random among the
 linked firms only, leaving every other firm isolated, removes this
@@ -2288,7 +2298,7 @@ and the shape of the graph: the NYSE industry graph is a set of blocks,
 one of 500 firms, and random wiring flattens them. The label-permutation
 placebo keeps the blocks and shuffles the firms (Table <a
 href="#tab:permute" data-reference-type="ref"
-data-reference="tab:permute">14</a>). In three cells the real graph ties
+data-reference="tab:permute">15</a>). In three cells the real graph ties
 it: RSR on NASDAQ (0.0004, 95% CI [<span
 class="math inline">\(-\)</span>0.0009, 0.0016]), HIST (<span
 class="math inline">\(-0.0002\)</span>, [<span
@@ -2332,7 +2342,7 @@ model alone the second. A forecast-encompassing regression agrees: on
 NYSE the real-graph forecast carries weight beyond the label-permuted
 forecast (<span class="math inline">\(t=3.1\)</span>) and none beyond
 the random-graph forecast (Table <a href="#tab:encompass"
-data-reference-type="ref" data-reference="tab:encompass">21</a>). Under
+data-reference-type="ref" data-reference="tab:encompass">22</a>). Under
 the strict split the effect is smaller: with the validation period held
 out of every training window, the gap over the same ten seeds falls from
 0.0092 (95% CI [0.0028, 0.0165]) to 0.0052 ([<span
@@ -2347,7 +2357,7 @@ universe</h2>
 (95% CI [0.003, 0.007]), and HIST still exceeds it by 0.007 ([0.001,
 0.012]). Because the hidden-concept module mixes stocks under every
 concept placebo, we also remove it (Table <a href="#tab:histabl"
-data-reference-type="ref" data-reference="tab:histabl">19</a>); both
+data-reference-type="ref" data-reference="tab:histabl">20</a>); both
 LSTM bases and an unmodified HIST run reproduce the main grid exactly.
 Without the hidden module and without any concept link, HIST still beats
 the LSTM by 0.005 (95% CI [0.003, 0.008]), the same gain as the
@@ -2367,10 +2377,12 @@ window and a second universe</h4>
 <p>Each cell has one published test period. For HIST, the one model with
 a gain to attribute, we repeat the experiment on an earlier,
 non-overlapping window (training 2008 to 2011, validation 2012 to 2013,
-test 2014 to 2016, 733 days; Appendix, Table <a href="#tab:histearly"
-data-reference-type="ref" data-reference="tab:histearly">15</a>). HIST
-again gains over its LSTM base (0.0146, 95% CI [0.0098, 0.0197]), and
-the real concept graph again ties a random one (0.0005, [<span
+test 2014 to 2016, 733 days; Section <a href="#sec:appendix"
+data-reference-type="ref" data-reference="sec:appendix">10</a>, Table <a
+href="#tab:histearly" data-reference-type="ref"
+data-reference="tab:histearly">16</a>). HIST again gains over its LSTM
+base (0.0146, 95% CI [0.0098, 0.0197]), and the real concept graph again
+ties a random one (0.0005, [<span
 class="math inline">\(-\)</span>0.0012, 0.0021]), a label-permuted one
 (0.0001, [<span class="math inline">\(-\)</span>0.0018, 0.0017]) and the
 graph without concept links (<span
@@ -2380,10 +2392,11 @@ the single released snapshot, so in this window it post-dates the test
 period; any look-ahead in it favours the real graph. The result also
 holds in a second stock universe: with the same model, features, split
 and concept matrix on the CSI100 constituents (871 test days, ten seeds;
-Appendix, Table <a href="#tab:histcsi100" data-reference-type="ref"
-data-reference="tab:histcsi100">16</a>), HIST gains 0.0092 over its LSTM
-base (95% CI [0.0037, 0.0144], positive in every seed), and the real
-concept graph ties a random one (<span
+Section <a href="#sec:appendix" data-reference-type="ref"
+data-reference="sec:appendix">10</a>, Table <a href="#tab:histcsi100"
+data-reference-type="ref" data-reference="tab:histcsi100">17</a>), HIST
+gains 0.0092 over its LSTM base (95% CI [0.0037, 0.0144], positive in
+every seed), and the real concept graph ties a random one (<span
 class="math inline">\(-0.0001\)</span>, [<span
 class="math inline">\(-\)</span>0.0024, 0.0019]), a label-permuted one
 (<span class="math inline">\(-0.0004\)</span>, [<span
@@ -2532,11 +2545,164 @@ class="math inline">\(^{*}\)</span></td>
 </tbody>
 </table></div>
 </div>
+<h2 id="sec:supp_relfeat">Explicit relational features</h2>
+<p>The diagnostic <span class="math inline">\(L\)</span> uses a ridge
+forecast of next-day returns. Table <a href="#tab:relfeat"
+data-reference-type="ref" data-reference="tab:relfeat">9</a> extends it
+to longer horizons, more neighbour features and a nonlinear model. A
+ridge regression and a gradient-boosted tree model (LightGBM, early
+stopping on the validation period) forecast the cross-sectional rank of
+each stock’s 1-, 5- and 20-day return from its returns on the last five
+days and its 5- and 20-day cumulative returns, with and without the mean
+of the same day’s, 5-day and 20-day returns over its graph neighbours.
+Features and targets are rank-normalised across stocks each day; data,
+graphs (NYSE industry, NASDAQ Wikidata) and splits are those of RSR. The
+real graph’s neighbour features are compared with no neighbour features,
+with a random graph of the same number of links and with a
+label-permuted graph (20 draws each for ridge, three for LightGBM).
+Intervals come from the two-way bootstrap over draws and circular day
+blocks of <span class="math inline">\(\max(10, 2h)\)</span> days for
+<span class="math inline">\(h\)</span>-day targets. In all 36
+comparisons the 95% interval includes zero. A label permutation by the
+identity reproduces the real-graph predictions exactly, and neighbour
+features from a graph without links leave the ridge predictions
+unchanged.</p>
+<div id="tab:relfeat">
+<div class="table-wrap"><table>
+<caption>Explicit neighbour features: real-graph features minus no
+neighbour features, random-graph features and label-permuted features,
+test-period daily rank IC, 95% two-way bootstrap intervals. <span
+class="math inline">\(h\)</span>: forecast horizon in trading
+days.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Market</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;"><span
+class="math inline">\(h\)</span></th>
+<th style="text-align: right;">Real</th>
+<th style="text-align: left;">minus none</th>
+<th style="text-align: left;">minus random</th>
+<th style="text-align: left;">minus permuted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">NYSE</td>
+<td style="text-align: left;">Ridge</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">0.0206</td>
+<td style="text-align: left;">-0.0016 [-0.0052, 0.0020]</td>
+<td style="text-align: left;">-0.0016 [-0.0052, 0.0020]</td>
+<td style="text-align: left;">-0.0016 [-0.0052, 0.0020]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NYSE</td>
+<td style="text-align: left;">Ridge</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: right;">0.0085</td>
+<td style="text-align: left;">-0.0039 [-0.0134, 0.0067]</td>
+<td style="text-align: left;">-0.0039 [-0.0134, 0.0067]</td>
+<td style="text-align: left;">-0.0038 [-0.0133, 0.0067]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NYSE</td>
+<td style="text-align: left;">Ridge</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: right;">-0.0058</td>
+<td style="text-align: left;">-0.0250 [-0.0641, 0.0230]</td>
+<td style="text-align: left;">-0.0241 [-0.0622, 0.0230]</td>
+<td style="text-align: left;">-0.0245 [-0.0628, 0.0228]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NYSE</td>
+<td style="text-align: left;">LightGBM</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">0.0235</td>
+<td style="text-align: left;">0.0018 [-0.0024, 0.0059]</td>
+<td style="text-align: left;">0.0021 [-0.0021, 0.0062]</td>
+<td style="text-align: left;">0.0021 [-0.0021, 0.0063]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NYSE</td>
+<td style="text-align: left;">LightGBM</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: right;">0.0159</td>
+<td style="text-align: left;">-0.0007 [-0.0149, 0.0143]</td>
+<td style="text-align: left;">-0.0002 [-0.0143, 0.0147]</td>
+<td style="text-align: left;">-0.0005 [-0.0146, 0.0146]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NYSE</td>
+<td style="text-align: left;">LightGBM</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: right;">0.0184</td>
+<td style="text-align: left;">0.0020 [-0.0754, 0.0871]</td>
+<td style="text-align: left;">0.0018 [-0.0755, 0.0877]</td>
+<td style="text-align: left;">-0.0002 [-0.0716, 0.0813]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NASDAQ</td>
+<td style="text-align: left;">Ridge</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">0.0321</td>
+<td style="text-align: left;">-0.0001 [-0.0002, 0.0001]</td>
+<td style="text-align: left;">0.0000 [-0.0002, 0.0002]</td>
+<td style="text-align: left;">0.0000 [-0.0002, 0.0002]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NASDAQ</td>
+<td style="text-align: left;">Ridge</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: right;">0.0178</td>
+<td style="text-align: left;">0.0002 [-0.0004, 0.0007]</td>
+<td style="text-align: left;">0.0003 [-0.0003, 0.0008]</td>
+<td style="text-align: left;">0.0003 [-0.0003, 0.0008]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NASDAQ</td>
+<td style="text-align: left;">Ridge</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: right;">0.0336</td>
+<td style="text-align: left;">0.0018 [-0.0005, 0.0044]</td>
+<td style="text-align: left;">0.0021 [-0.0007, 0.0050]</td>
+<td style="text-align: left;">0.0018 [-0.0005, 0.0043]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NASDAQ</td>
+<td style="text-align: left;">LightGBM</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">0.0306</td>
+<td style="text-align: left;">0.0003 [-0.0011, 0.0017]</td>
+<td style="text-align: left;">0.0005 [-0.0011, 0.0022]</td>
+<td style="text-align: left;">0.0002 [-0.0013, 0.0018]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NASDAQ</td>
+<td style="text-align: left;">LightGBM</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: right;">0.0234</td>
+<td style="text-align: left;">0.0035 [-0.0016, 0.0085]</td>
+<td style="text-align: left;">0.0034 [-0.0018, 0.0083]</td>
+<td style="text-align: left;">0.0030 [-0.0023, 0.0081]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NASDAQ</td>
+<td style="text-align: left;">LightGBM</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: right;">0.0330</td>
+<td style="text-align: left;">-0.0057 [-0.0330, 0.0222]</td>
+<td style="text-align: left;">-0.0019 [-0.0291, 0.0258]</td>
+<td style="text-align: left;">-0.0029 [-0.0304, 0.0250]</td>
+</tr>
+</tbody>
+</table></div>
+</div>
 <h2 id="sec:supp_secondary">Secondary analyses</h2>
 <p>Forecast-comparison tests and portfolio returns are reported in
 Tables <a href="#tab:dm" data-reference-type="ref"
-data-reference="tab:dm">22</a> and <a href="#tab:port"
-data-reference-type="ref" data-reference="tab:port">23</a>) and agree
+data-reference="tab:dm">23</a> and <a href="#tab:port"
+data-reference-type="ref" data-reference="tab:port">24</a> and agree
 with the primary test on the random placebo. On the rank IC,
 Diebold-Mariano and Giacomini-White tests find no difference between the
 real graph and the random placebo in any cell; the model confidence set
@@ -2547,13 +2713,13 @@ published on, top-<span class="math inline">\(k\)</span> returns and the
 mean reciprocal rank, the real graph differs from neither the random
 placebo nor the graph without cross-firm links in either market
 (Table <a href="#tab:pubmetrics" data-reference-type="ref"
-data-reference="tab:pubmetrics">20</a>). Forecast-encompassing
+data-reference="tab:pubmetrics">21</a>). Forecast-encompassing
 regressions on the seed-averaged forecasts give the real-graph forecast
 no significant weight beyond the random-graph forecast in the three
 cells with saved forecasts, and a weight with <span
 class="math inline">\(t=10\)</span> once a signal is planted (Table <a
 href="#tab:encompass" data-reference-type="ref"
-data-reference="tab:encompass">21</a>). Two Diebold-Mariano verdicts are
+data-reference="tab:encompass">22</a>). Two Diebold-Mariano verdicts are
 sharper than the primary test’s: the real NYSE graph ranks below the
 graph without cross-firm links and the base model (<span
 class="math inline">\(q=0.036\)</span>), and the real NASDAQ graph above
@@ -2564,7 +2730,7 @@ to the two-way bootstrap, and the portfolio results are descriptive.</p>
 <h1 id="sec:appendix">Robustness and diagnostics</h1>
 <h4 id="placebo-invariants">Placebo invariants</h4>
 <p>Table <a href="#tab:inv" data-reference-type="ref"
-data-reference="tab:inv">9</a> reports the graphs used for RSR (placebo
+data-reference="tab:inv">10</a> reports the graphs used for RSR (placebo
 seeds 0 to 4, averaged) and RT-GCN. Every generated graph passes an
 automated check of the property its placebo preserves: the number of
 links and the multiset of relation vectors (random,
@@ -2707,7 +2873,7 @@ Degree statistics were not recorded for the RT-GCN graphs.</caption>
 </div>
 <h4 id="leakage-audit">Leakage audit</h4>
 <p>Table <a href="#tab:leak" data-reference-type="ref"
-data-reference="tab:leak">10</a> lists when each input becomes available
+data-reference="tab:leak">11</a> lists when each input becomes available
 relative to the split boundaries. The look-ahead items are properties of
 the published benchmarks and are identical in every condition
 compared.</p>
@@ -2776,7 +2942,7 @@ membership</td>
 <h4 id="strict-split">Strict split</h4>
 <p>With the validation period held out of every RSR training window, the
 full placebo family gives the verdicts in Table <a href="#tab:strict"
-data-reference-type="ref" data-reference="tab:strict">11</a>.</p>
+data-reference-type="ref" data-reference="tab:strict">12</a>.</p>
 <div id="tab:strict">
 <div class="table-wrap"><table>
 <caption>RSR with a strictly purged training period: real graph minus
@@ -2895,7 +3061,7 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 </div>
 <h4 id="resampling-design">Resampling design</h4>
 <p>Table <a href="#tab:bootsens" data-reference-type="ref"
-data-reference="tab:bootsens">12</a> repeats the primary test with other
+data-reference="tab:bootsens">13</a> repeats the primary test with other
 resampling designs. No structure-matched comparison becomes significant
 under any bootstrap design. The seed-only <span
 class="math inline">\(t\)</span>-test conditions on the test period and
@@ -3078,7 +3244,7 @@ structure-matched placebo in either half.</p>
 <p>For seeds 0 to 4, each random and degree-preserving placebo was drawn
 five times, and one random graph was shared by seeds 0 to 9 (Table <a
 href="#tab:draws" data-reference-type="ref"
-data-reference="tab:draws">13</a>).</p>
+data-reference="tab:draws">14</a>).</p>
 <div id="tab:draws">
 <div class="table-wrap"><table>
 <caption>Real graph minus placebo averaged over five placebo draws per
@@ -3140,7 +3306,7 @@ class="math inline">\(\Delta\)</span></th>
 </div>
 <h4 id="label-permutation">Label permutation</h4>
 <p>Table <a href="#tab:permute" data-reference-type="ref"
-data-reference="tab:permute">14</a> reports the label-permutation
+data-reference="tab:permute">15</a> reports the label-permutation
 placebo for every cell, and for NYSE also under the strict split. Each
 rebuilt placebo graph equals the graph its run used, has the real
 graph’s number of links and degree sequence, and overlaps the real links
@@ -3241,7 +3407,7 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 </div>
 <h4 id="second-test-window-for-hist">Second test window for HIST</h4>
 <p>Table <a href="#tab:histearly" data-reference-type="ref"
-data-reference="tab:histearly">15</a> repeats the HIST experiment with
+data-reference="tab:histearly">16</a> repeats the HIST experiment with
 training 2008 to 2011, validation 2012 to 2013 and test 2014 to 2016
 (733 test days, ten seeds). The real-graph rank IC is 0.092 and the LSTM
 base reaches 0.078. The stock-concept matrix is the same snapshot as in
@@ -3300,7 +3466,7 @@ class="math inline">\(&lt;\)</span>0.001</td>
 </div>
 <h4 id="second-universe-for-hist">Second universe for HIST</h4>
 <p>Table <a href="#tab:histcsi100" data-reference-type="ref"
-data-reference="tab:histcsi100">16</a> repeats the HIST experiment on
+data-reference="tab:histcsi100">17</a> repeats the HIST experiment on
 the CSI100 constituents with the main split, features and stock-concept
 matrix (871 test days, 90 to 100 stocks a day, ten seeds). The
 real-graph rank IC is 0.054 and the LSTM base reaches 0.045; the gain
@@ -3362,7 +3528,7 @@ exceeds it by 0.0067 ([0.0012, 0.0121]; ten seeds, two-way
 bootstrap).</p>
 <h4 id="positive-control-diagnostics">Positive-control diagnostics</h4>
 <p>Table <a href="#tab:posctrl" data-reference-type="ref"
-data-reference="tab:posctrl">17</a> reports, for each planted RSR cell,
+data-reference="tab:posctrl">18</a> reports, for each planted RSR cell,
 the oracle rank IC of the planted term on test days, the rank IC of the
 no-graph model on the planted target, a graph oracle that adds the
 planted term to the no-graph predictions with weights fitted on the
@@ -3491,7 +3657,7 @@ class="math inline">\(-\)</span>random</th>
 </div>
 <h4 id="connectivity">Connectivity</h4>
 <p>Table <a href="#tab:connect" data-reference-type="ref"
-data-reference="tab:connect">18</a> splits the NASDAQ comparison into
+data-reference="tab:connect">19</a> splits the NASDAQ comparison into
 firms with and without a real Wikidata link, and adds a placebo that
 rewires the real links at random among the linked firms only, so that
 the same firms stay isolated as under the real graph (it shares 10% of
@@ -3596,7 +3762,7 @@ class="math inline">\(\Delta\)</span> rank IC</th>
 <h4 id="hist-without-its-hidden-concept-module">HIST without its
 hidden-concept module</h4>
 <p>Table <a href="#tab:histabl" data-reference-type="ref"
-data-reference="tab:histabl">19</a> reports HIST with the hidden-concept
+data-reference="tab:histabl">20</a> reports HIST with the hidden-concept
 module removed (its output and its back-cast, the part of the stock
 representation it explains and removes for the next module, set to
 zero), so cross-stock information can enter only through the predefined
@@ -3656,7 +3822,7 @@ real concepts</td>
 </div>
 <h4 id="rsr-on-its-published-metrics">RSR on its published metrics</h4>
 <p>Table <a href="#tab:pubmetrics" data-reference-type="ref"
-data-reference="tab:pubmetrics">20</a> repeats the primary paired test
+data-reference="tab:pubmetrics">21</a> repeats the primary paired test
 on the metrics reported by <span class="citation"
 data-cites="feng2019temporal">Feng et al. (<a
 href="#ref-feng2019temporal" role="doc-biblioref">2019</a>)</span>: the
@@ -3749,7 +3915,7 @@ bootstrap intervals.</caption>
 </div>
 <h2 id="forecast-comparison-tests">Forecast-comparison tests</h2>
 <p>Table <a href="#tab:dm" data-reference-type="ref"
-data-reference="tab:dm">22</a> reports Diebold-Mariano tests with
+data-reference="tab:dm">23</a> reports Diebold-Mariano tests with
 Newey-West variance and the Harvey-Leybourne-Newbold correction,
 Giacomini-White conditional tests with the lagged loss differential as
 instrument, and membership of the 90% model confidence set. Both use the
@@ -3774,7 +3940,7 @@ difference between the real graph and any structure-matched placebo in
 any cell.</p>
 <h4 id="forecast-encompassing">Forecast encompassing</h4>
 <p>Table <a href="#tab:encompass" data-reference-type="ref"
-data-reference="tab:encompass">21</a> asks whether the real-graph
+data-reference="tab:encompass">22</a> asks whether the real-graph
 forecast holds information that the placebo forecast lacks. For each
 cell with saved forecasts (RSR and RT-GCN) the forecasts are averaged
 over seeds; on every test day the realised returns are regressed across
@@ -3898,7 +4064,7 @@ graph.</p>
 <h4 id="single-models">Single models</h4>
 <p>The ensemble comparison is not the one a practitioner deploys. Per
 seed (Table <a href="#tab:dmseed" data-reference-type="ref"
-data-reference="tab:dmseed">24</a>), the real graph is more accurate
+data-reference="tab:dmseed">25</a>), the real graph is more accurate
 than a random or degree-preserving placebo in at most 3 of 20 seeds
 (RSR) or 2 of 10 (HIST, RT-GCN) and less accurate in up to 5 of 20, with
 no consistent direction; against the NASDAQ correlation-matched placebo
@@ -4267,7 +4433,7 @@ class="math inline">\(&lt;\)</span>0.001</td>
 </div>
 <h2 id="economic-value">Economic value</h2>
 <p>Table <a href="#tab:port" data-reference-type="ref"
-data-reference="tab:port">23</a> reports daily-rebalanced equal-weight
+data-reference="tab:port">24</a> reports daily-rebalanced equal-weight
 long portfolios of the top-ranked stocks, with equal capital across the
 seed portfolios, net of 5 basis points per side for RSR and RT-GCN
 (turnover computed from the saved predictions) and gross for HIST, whose
@@ -4599,7 +4765,7 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <h4 id="per-seed-forecast-comparisons">Per-seed forecast
 comparisons</h4>
 <p>Table <a href="#tab:dmseed" data-reference-type="ref"
-data-reference="tab:dmseed">24</a> reports the Diebold-Mariano test run
+data-reference="tab:dmseed">25</a> reports the Diebold-Mariano test run
 separately for every seed.</p>
 <div id="tab:dmseed">
 <div class="table-wrap"><table>
