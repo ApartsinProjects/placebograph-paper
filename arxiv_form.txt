@@ -23,6 +23,6 @@ JEL classes: C53, C12, G17
 
 Licence: CC BY 4.0 (Creative Commons Attribution)
 
-Code and results: https://doi.org/10.5281/zenodo.24331848
+Code and results: https://doi.org/10.5281/zenodo.24792871
 
 Files: latex_arxiv.zip (LaTeX source with compiled bibliography), paper.pdf (built from that source)
