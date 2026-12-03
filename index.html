@@ -117,7 +117,18 @@ href="#ref-gu2020empirical" role="doc-biblioref">Gu, Kelly, and Xiu
 2020</a>)</span> and graph convolutions over corporate relations were
 introduced early <span class="citation"
 data-cites="chen2018incorporating">(<a href="#ref-chen2018incorporating"
-role="doc-biblioref">Chen, Wei, and Huang 2018</a>)</span>.</p>
+role="doc-biblioref">Chen, Wei, and Huang 2018</a>)</span>. Network and
+graph-neural forecasters of stock volatility follow the same design
+<span class="citation"
+data-cites="mattera2024network zhang2025forecasting brini2025spotv2net">(<a
+href="#ref-mattera2024network" role="doc-biblioref">Mattera and Otto
+2024</a>; <a href="#ref-zhang2025forecasting" role="doc-biblioref">C.
+Zhang et al. 2025</a>; <a href="#ref-brini2025spotv2net"
+role="doc-biblioref">Brini and Toscano 2025</a>)</span>, and the M6
+competition shows how hard it is to forecast the relative performance of
+assets at all <span class="citation" data-cites="makridakis2025m6">(<a
+href="#ref-makridakis2025m6" role="doc-biblioref">Makridakis et al.
+2025</a>)</span>.</p>
 <p>That attribution is rarely tested. A relational model differs from
 its sequence-only baseline in two ways at once: it receives the relation
 graph, and it has extra machinery for mixing information across stocks.
@@ -126,7 +137,13 @@ isolates the graph keeps the machinery and replaces the graph with a
 placebo that keeps its number of links, and in one variant every firm’s
 number of links, but scrambles which firms are linked. If the real graph
 does not beat such a placebo, the model’s gain cannot be attributed to
-the specific relations it was given.</p>
+the specific relations it was given. In forecasting terms, the placebo
+is the benchmark that answers whether an input improves forecast
+accuracy; random networks can themselves forecast well <span
+class="citation" data-cites="nason2026forecasting">(<a
+href="#ref-nason2026forecasting" role="doc-biblioref">Nason and
+Palasciano 2026</a>)</span>, so the benchmark has to be beaten, not
+assumed.</p>
 <p>This paper introduces the placebo-graph test, a validation protocol
 built on that comparison. A forecaster is retrained under a family of
 placebo graphs, each preserving a different property of the real graph:
@@ -220,7 +237,18 @@ href="#ref-huynh2023estimate" role="doc-biblioref">Huynh et al.
 2023</a>)</span>; <span class="citation"
 data-cites="patel2024systematic">Patel, Jariwala, and Chattopadhyay (<a
 href="#ref-patel2024systematic" role="doc-biblioref">2025</a>)</span>
-survey the field. Models without relation data remain competitive <span
+survey the field. Network and graph-neural forecasters of volatility
+compare network definitions with each other and with models without
+links <span class="citation"
+data-cites="mattera2024network brini2025spotv2net">(<a
+href="#ref-mattera2024network" role="doc-biblioref">Mattera and Otto
+2024</a>; <a href="#ref-brini2025spotv2net" role="doc-biblioref">Brini
+and Toscano 2025</a>)</span>, and <span class="citation"
+data-cites="zhang2025forecasting">C. Zhang et al. (<a
+href="#ref-zhang2025forecasting" role="doc-biblioref">2025</a>)</span>
+find that spillovers from multi-hop neighbours alone do not clearly
+improve accuracy; none of these designs includes a random graph of the
+same size. Models without relation data remain competitive <span
 class="citation" data-cites="fan2024stockmixer zhuang2026grupfg">(<a
 href="#ref-fan2024stockmixer" role="doc-biblioref">Fan and Shen
 2024</a>; <a href="#ref-zhuang2026grupfg" role="doc-biblioref">Zhuang et
@@ -254,8 +282,15 @@ data-cites="katsman2024revisiting">(<a href="#ref-katsman2024revisiting"
 role="doc-biblioref">Katsman, Lou, and Gilbert 2024</a>)</span>; <span
 class="citation" data-cites="coupette2025rings">Coupette et al. (<a
 href="#ref-coupette2025rings" role="doc-biblioref">2025</a>)</span>
-evaluate graph datasets with perturbed graphs, and <span
-class="citation" data-cites="hussain2020structure">Hussain et al. (<a
+evaluate graph datasets with perturbed graphs, and in forecast
+reconciliation <span class="citation"
+data-cites="zhang2025constructing">B. Zhang, Panagiotelis, and Li (<a
+href="#ref-zhang2025constructing" role="doc-biblioref">2025</a>)</span>
+keep a clustered hierarchy’s structure fixed while allocating series to
+clusters at random and find that the accuracy gain comes from the
+structure, not from grouping similar series, the same contrast as our
+label-permutation placebo; <span class="citation"
+data-cites="hussain2020structure">Hussain et al. (<a
 href="#ref-hussain2020structure" role="doc-biblioref">2021</a>)</span>
 use random-graph nulls to attribute node-classification gains. In
 spatio-temporal forecasting, graph-free models match graph models <span
@@ -314,36 +349,37 @@ href="#ref-schuirmann1987tost" role="doc-biblioref">Schuirmann 1987</a>;
 <a href="#ref-lakens2017equivalence" role="doc-biblioref">Lakens
 2017</a>)</span>. Our panels of seeds and days are closest to the panel
 forecast comparisons of <span class="citation"
-data-cites="timmermann2019comparing">Timmermann and Zhu (<a
-href="#ref-timmermann2019comparing"
-role="doc-biblioref">2019</a>)</span>, and resampling both dimensions
-follows the two-way bootstrap of <span class="citation"
-data-cites="owen2007pigeonhole">Owen (<a href="#ref-owen2007pigeonhole"
-role="doc-biblioref">2007</a>)</span>; seeds are resampled because
-seed-to-seed variance is a first-order source of error in
-machine-learning benchmarks <span class="citation"
+data-cites="qu2024comparing">Qu, Timmermann, and Zhu (<a
+href="#ref-qu2024comparing" role="doc-biblioref">2024</a>)</span>, and
+resampling both dimensions follows the two-way bootstrap of <span
+class="citation" data-cites="owen2007pigeonhole">Owen (<a
+href="#ref-owen2007pigeonhole" role="doc-biblioref">2007</a>)</span>;
+seeds are resampled because seed-to-seed variance is a first-order
+source of error in machine-learning benchmarks <span class="citation"
 data-cites="bouthillier2021accounting">(<a
 href="#ref-bouthillier2021accounting" role="doc-biblioref">Bouthillier
 et al. 2021</a>)</span>. Multiple testing and data-side artefacts are
 known sources of spurious predictability in finance <span
 class="citation"
-data-cites="harvey2016cross nikolopoulos2026placebo">(<a
+data-cites="harvey2016cross dichtl2021data nikolopoulos2026placebo">(<a
 href="#ref-harvey2016cross" role="doc-biblioref">C. R. Harvey, Liu, and
-Zhu 2016</a>; <a href="#ref-nikolopoulos2026placebo"
+Zhu 2016</a>; <a href="#ref-dichtl2021data" role="doc-biblioref">Dichtl
+et al. 2021</a>; <a href="#ref-nikolopoulos2026placebo"
 role="doc-biblioref">Nikolopoulos 2026</a>)</span>. The forecasting
 literature asks new methods to beat simple benchmarks under transparent
 and reproducible evaluation <span class="citation"
-data-cites="makridakis2020m4 petropoulos2022forecasting boylan2015reproducibility hewamalage2023forecast">(<a
+data-cites="makridakis2020m4 petropoulos2022forecasting boylan2015reproducibility makridakis2018objectivity hewamalage2023forecast">(<a
 href="#ref-makridakis2020m4" role="doc-biblioref">Makridakis, Spiliotis,
 and Assimakopoulos 2020</a>; <a href="#ref-petropoulos2022forecasting"
 role="doc-biblioref">Petropoulos et al. 2022</a>; <a
 href="#ref-boylan2015reproducibility" role="doc-biblioref">Boylan et al.
-2015</a>; <a href="#ref-hewamalage2023forecast"
-role="doc-biblioref">Hewamalage, Ackermann, and Bergmeir
-2023</a>)</span>; a placebo graph is the benchmark that matches a
-relational model’s own architecture, the relational counterpart of
-reproducibility audits in recommender systems <span class="citation"
-data-cites="ferraridacrema2021troubling">(<a
+2015</a>; <a href="#ref-makridakis2018objectivity"
+role="doc-biblioref">Makridakis, Assimakopoulos, and Spiliotis 2018</a>;
+<a href="#ref-hewamalage2023forecast" role="doc-biblioref">Hewamalage,
+Ackermann, and Bergmeir 2023</a>)</span>; a placebo graph is the
+benchmark that matches a relational model’s own architecture, the
+relational counterpart of reproducibility audits in recommender systems
+<span class="citation" data-cites="ferraridacrema2021troubling">(<a
 href="#ref-ferraridacrema2021troubling" role="doc-biblioref">Ferrari
 Dacrema et al. 2021</a>)</span>.</p>
 <h4 id="economic-links-and-permutation-inference">Economic links and
@@ -807,9 +843,15 @@ none. On CSI300, HIST beats its LSTM base by 0.012 in rank IC (<span
 class="math inline">\(q&lt;0.001\)</span>), yet every concept placebo,
 including the graph without concept links, retains that gain: that graph
 keeps about 80% of it. HIST’s improvement over the LSTM comes from its
-additional modules and their training, not from the predefined concepts.
-Removing HIST’s learned hidden-concept module confirms this: the real
-concepts then differ from random ones by <span
+additional modules and their training, not from the predefined concepts,
+in line with the gains of global models that pool estimation across
+series whether or not the series are related <span class="citation"
+data-cites="monteromanso2021principles semenoglou2021investigating">(<a
+href="#ref-monteromanso2021principles"
+role="doc-biblioref">Montero-Manso and Hyndman 2021</a>; <a
+href="#ref-semenoglou2021investigating" role="doc-biblioref">Semenoglou
+et al. 2021</a>)</span>. Removing HIST’s learned hidden-concept module
+confirms this: the real concepts then differ from random ones by <span
 class="math inline">\(-0.0002\)</span> (95% CI [<span
 class="math inline">\(-\)</span>0.0009, 0.0005]), and a random grouping
 of stocks serves as well as the curated one (Supplement, Section <a
@@ -5014,6 +5056,13 @@ Syntetos. 2015. <span>“Reproducibility in Forecasting Research.”</span>
 <em>International Journal of Forecasting</em> 31 (1): 79–90. <a
 href="https://doi.org/10.1016/j.ijforecast.2014.05.008">https://doi.org/10.1016/j.ijforecast.2014.05.008</a>.
 </div>
+<div id="ref-brini2025spotv2net" class="csl-entry" role="listitem">
+Brini, Alessio, and Giacomo Toscano. 2025.
+<span>“<span>SpotV2Net</span>: Multivariate Intraday Spot Volatility
+Forecasting via Vol-of-Vol-Informed Graph Attention Networks.”</span>
+<em>International Journal of Forecasting</em> 41 (3): 1093–1111. <a
+href="https://doi.org/10.1016/j.ijforecast.2024.11.004">https://doi.org/10.1016/j.ijforecast.2024.11.004</a>.
+</div>
 <div id="ref-candes2018panning" class="csl-entry" role="listitem">
 Candès, Emmanuel, Yingying Fan, Lucas Janson, and Jinchi Lv. 2018.
 <span>“Panning for Gold: Model-x Knockoffs for High Dimensional
@@ -5054,6 +5103,12 @@ Coupette, Corinna, Jeremy Wayland, Emily Simons, and Bastian Rieck.
 of Graph-Learning Datasets.”</span> In <em>Proceedings of the 42nd
 International Conference on Machine Learning (ICML)</em>. <a
 href="https://arxiv.org/abs/2502.02379">https://arxiv.org/abs/2502.02379</a>.
+</div>
+<div id="ref-dichtl2021data" class="csl-entry" role="listitem">
+Dichtl, Hubert, Wolfgang Drobetz, Andreas Neuhierl, and Viktoria-Sophie
+Wendt. 2021. <span>“Data Snooping in Equity Premium Prediction.”</span>
+<em>International Journal of Forecasting</em> 37 (1): 72–94. <a
+href="https://doi.org/10.1016/j.ijforecast.2020.03.002">https://doi.org/10.1016/j.ijforecast.2020.03.002</a>.
 </div>
 <div id="ref-diebold2015comparing" class="csl-entry" role="listitem">
 Diebold, Francis X. 2015. <span>“Comparing Predictive Accuracy, Twenty
@@ -5245,6 +5300,14 @@ Critical Re-Evaluation of Graph Neural Networks for <span>Bitcoin</span>
 Fraud Detection Under Temporal Distribution Shift.”</span> <a
 href="https://arxiv.org/abs/2604.19514">https://arxiv.org/abs/2604.19514</a>.
 </div>
+<div id="ref-makridakis2018objectivity" class="csl-entry"
+role="listitem">
+Makridakis, Spyros, Vassilios Assimakopoulos, and Evangelos Spiliotis.
+2018. <span>“Objectivity, Reproducibility and Replicability in
+Forecasting Research.”</span> <em>International Journal of
+Forecasting</em> 34 (4): 835–38. <a
+href="https://doi.org/10.1016/j.ijforecast.2018.05.001">https://doi.org/10.1016/j.ijforecast.2018.05.001</a>.
+</div>
 <div id="ref-makridakis2020m4" class="csl-entry" role="listitem">
 Makridakis, Spyros, Evangelos Spiliotis, and Vassilios Assimakopoulos.
 2020. <span>“The M4 Competition: 100,000 Time Series and 61 Forecasting
@@ -5252,11 +5315,26 @@ Methods.”</span> <em>International Journal of Forecasting</em> 36 (1):
 54–74. <a
 href="https://doi.org/10.1016/j.ijforecast.2019.04.014">https://doi.org/10.1016/j.ijforecast.2019.04.014</a>.
 </div>
+<div id="ref-makridakis2025m6" class="csl-entry" role="listitem">
+Makridakis, Spyros, Evangelos Spiliotis, Ross Hollyman, Fotios
+Petropoulos, Norman Swanson, and Anil Gaba. 2025. <span>“The
+<span>M6</span> Forecasting Competition: Bridging the Gap Between
+Forecasting and Investment Decisions.”</span> <em>International Journal
+of Forecasting</em> 41 (4): 1315–54. <a
+href="https://doi.org/10.1016/j.ijforecast.2024.11.002">https://doi.org/10.1016/j.ijforecast.2024.11.002</a>.
+</div>
 <div id="ref-maslov2002specificity" class="csl-entry" role="listitem">
 Maslov, Sergei, and Kim Sneppen. 2002. <span>“Specificity and Stability
 in Topology of Protein Networks.”</span> <em>Science</em> 296 (5569):
 910–13. <a
 href="https://doi.org/10.1126/science.1065103">https://doi.org/10.1126/science.1065103</a>.
+</div>
+<div id="ref-mattera2024network" class="csl-entry" role="listitem">
+Mattera, Raffaele, and Philipp Otto. 2024. <span>“Network
+Log-<span>ARCH</span> Models for Forecasting Stock Market
+Volatility.”</span> <em>International Journal of Forecasting</em> 40
+(4): 1539–55. <a
+href="https://doi.org/10.1016/j.ijforecast.2024.01.002">https://doi.org/10.1016/j.ijforecast.2024.01.002</a>.
 </div>
 <div id="ref-menzly2010market" class="csl-entry" role="listitem">
 Menzly, Lior, and Oguzhan Ozbas. 2010. <span>“Market Segmentation and
@@ -5264,11 +5342,26 @@ Cross-Predictability of Returns.”</span> <em>The Journal of Finance</em>
 65 (4): 1555–80. <a
 href="https://doi.org/10.1111/j.1540-6261.2010.01578.x">https://doi.org/10.1111/j.1540-6261.2010.01578.x</a>.
 </div>
+<div id="ref-monteromanso2021principles" class="csl-entry"
+role="listitem">
+Montero-Manso, Pablo, and Rob J. Hyndman. 2021. <span>“Principles and
+Algorithms for Forecasting Groups of Time Series: Locality and
+Globality.”</span> <em>International Journal of Forecasting</em> 37 (4):
+1632–53. <a
+href="https://doi.org/10.1016/j.ijforecast.2021.03.004">https://doi.org/10.1016/j.ijforecast.2021.03.004</a>.
+</div>
 <div id="ref-moskowitz1999industries" class="csl-entry" role="listitem">
 Moskowitz, Tobias J., and Mark Grinblatt. 1999. <span>“Do Industries
 Explain Momentum?”</span> <em>The Journal of Finance</em> 54 (4):
 1249–90. <a
 href="https://doi.org/10.1111/0022-1082.00146">https://doi.org/10.1111/0022-1082.00146</a>.
+</div>
+<div id="ref-nason2026forecasting" class="csl-entry" role="listitem">
+Nason, Guy P., and Henry Antonio Palasciano. 2026. <span>“Forecasting
+<span>UK</span> Consumer Price Inflation with <span>RaGNAR</span>:
+Random Generalised Network Autoregressive Processes.”</span>
+<em>International Journal of Forecasting</em> 42 (1): 181–202. <a
+href="https://doi.org/10.1016/j.ijforecast.2025.04.005">https://doi.org/10.1016/j.ijforecast.2025.04.005</a>.
 </div>
 <div id="ref-newey1987simple" class="csl-entry" role="listitem">
 Newey, Whitney K., and Kenneth D. West. 1987. <span>“A Simple, Positive
@@ -5318,6 +5411,12 @@ Bootstrap.”</span> <em>Journal of the American Statistical
 Association</em> 89 (428): 1303–13. <a
 href="https://doi.org/10.1080/01621459.1994.10476870">https://doi.org/10.1080/01621459.1994.10476870</a>.
 </div>
+<div id="ref-qu2024comparing" class="csl-entry" role="listitem">
+Qu, Ritong, Allan Timmermann, and Yinchu Zhu. 2024. <span>“Comparing
+Forecasting Performance with Panel Data.”</span> <em>International
+Journal of Forecasting</em> 40 (3): 918–41. <a
+href="https://doi.org/10.1016/j.ijforecast.2023.08.001">https://doi.org/10.1016/j.ijforecast.2023.08.001</a>.
+</div>
 <div id="ref-romano2005stepwise" class="csl-entry" role="listitem">
 Romano, Joseph P., and Michael Wolf. 2005. <span>“Stepwise Multiple
 Testing as Formalized Data Snooping.”</span> <em>Econometrica</em> 73
@@ -5339,6 +5438,14 @@ Average Bioavailability.”</span> <em>Journal of Pharmacokinetics and
 Biopharmaceutics</em> 15 (6): 657–80. <a
 href="https://doi.org/10.1007/BF01068419">https://doi.org/10.1007/BF01068419</a>.
 </div>
+<div id="ref-semenoglou2021investigating" class="csl-entry"
+role="listitem">
+Semenoglou, Artemios-Anargyros, Evangelos Spiliotis, Spyros Makridakis,
+and Vassilios Assimakopoulos. 2021. <span>“Investigating the Accuracy of
+Cross-Learning Time Series Forecasting Methods.”</span>
+<em>International Journal of Forecasting</em> 37 (3): 1072–84. <a
+href="https://doi.org/10.1016/j.ijforecast.2020.11.009">https://doi.org/10.1016/j.ijforecast.2020.11.009</a>.
+</div>
 <div id="ref-shao2024basicts" class="csl-entry" role="listitem">
 Shao, Zezhi, Fei Wang, Yongjun Xu, Wei Wei, Chengqing Yu, Zhao Zhang, Di
 Yao, et al. 2025. <span>“Exploring Progress in Multivariate Time Series
@@ -5354,12 +5461,6 @@ Multivariate Time Series Forecasting.”</span> In <em>Proceedings of the
 31st ACM International Conference on Information and Knowledge
 Management (CIKM)</em>, 4454–58. <a
 href="https://doi.org/10.1145/3511808.3557702">https://doi.org/10.1145/3511808.3557702</a>.
-</div>
-<div id="ref-timmermann2019comparing" class="csl-entry" role="listitem">
-Timmermann, Allan, and Yinchu Zhu. 2019. <span>“Comparing Forecasting
-Performance with Panel Data.”</span> <em>SSRN Electronic Journal</em>.
-<a
-href="https://doi.org/10.2139/ssrn.3380755">https://doi.org/10.2139/ssrn.3380755</a>.
 </div>
 <div id="ref-white2000reality" class="csl-entry" role="listitem">
 White, Halbert. 2000. <span>“A Reality Check for Data Snooping.”</span>
@@ -5386,6 +5487,20 @@ Yang, Xiao, Weiqing Liu, Dong Zhou, Jiang Bian, and Tie-Yan Liu. 2020.
 <span>“Qlib: An <span>AI</span>-Oriented Quantitative Investment
 Platform.”</span> <a
 href="https://arxiv.org/abs/2009.11189">https://arxiv.org/abs/2009.11189</a>.
+</div>
+<div id="ref-zhang2025constructing" class="csl-entry" role="listitem">
+Zhang, Bohan, Anastasios Panagiotelis, and Han Li. 2025.
+<span>“Constructing Hierarchical Time Series Through Clustering: Is
+There an Optimal Way for Forecasting?”</span> <em>International Journal
+of Forecasting</em> 41 (3): 1022–36. <a
+href="https://doi.org/10.1016/j.ijforecast.2024.10.002">https://doi.org/10.1016/j.ijforecast.2024.10.002</a>.
+</div>
+<div id="ref-zhang2025forecasting" class="csl-entry" role="listitem">
+Zhang, Chao, Xingyue Pu, Mihai Cucuringu, and Xiaowen Dong. 2025.
+<span>“Forecasting Realized Volatility with Spillover Effects:
+Perspectives from Graph Neural Networks.”</span> <em>International
+Journal of Forecasting</em> 41 (1): 377–97. <a
+href="https://doi.org/10.1016/j.ijforecast.2024.09.002">https://doi.org/10.1016/j.ijforecast.2024.09.002</a>.
 </div>
 <div id="ref-zheng2023rtgcn" class="csl-entry" role="listitem">
 Zheng, Zetao, Jie Shao, Jia Zhu, and Heng Tao Shen. 2023.
