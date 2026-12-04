@@ -48,10 +48,10 @@ Alexander Apartsin (Holon Institute of Technology, Holon, Israel)
 Yehudit Aperstein (Afeka Tel Aviv Academic College of Engineering, Tel Aviv, Israel)
 
 Abstract:
-Graph-based stock forecasters report gains from links between firms, such as shared industries or business concepts, yet comparisons with sequence-only baselines cannot separate the value of the specific links from the architecture that processes them. We propose a placebo-graph test for this attribution. The forecaster is retrained with placebo graphs that keep the real graph&#x27;s number of links but scramble which firms are linked, or keep its whole topology and shuffle the firms. The paired difference in daily rank correlation is estimated over training seeds and test days. We apply the test to three published models: RSR on NYSE and NASDAQ, HIST on CSI300 and RT-GCN on NASDAQ. The real graph forecasts no better than a random graph in any of these four cells, and no better than the same model without graph links. HIST, the one model that gains over its sequence-only base (0.012 in daily rank correlation), keeps at least three quarters of that gain with a random graph, on two test windows and two stock universes: its gain comes from training budget, pooling over stocks and its learned modules, not from the specific links. In a planted-signal experiment, one model converts a strong neighbour signal into a detectable gain, so its result bounds the value of its graphs, while two others do not learn it at any strength, although a minimal graph model learns it in their own pipelines, so their results describe the models; for one of them the cause is a routing step that ignores which stocks are linked. On NYSE the reproduced model has too little skill for equivalence to be established. A model-free diagnostic, the incremental predictive information in neighbours&#x27; returns, is negligible for the five US benchmark graphs, although their linked firms move together, and rises when a signal is planted.
+Graph-based stock forecasters report gains from links between firms, such as shared industries or business concepts, yet comparisons with sequence-only baselines cannot separate the value of the specific links from the architecture that processes them. We propose a placebo-graph test for this attribution. The forecaster is retrained with placebo graphs that keep the real graph&#x27;s number of links but scramble which firms are linked, or keep its whole topology and shuffle the firms. The paired difference in daily rank correlation is estimated over training seeds and test days. We apply the test to three published models: RSR on NYSE and NASDAQ, HIST on CSI300 and RT-GCN on NASDAQ. The real graph forecasts no better than a random graph in any of these four cells, and no better than the same model without graph links; in one cell the model has too little skill to judge. HIST, the one model that gains over its sequence-only base (0.012 in daily rank correlation), keeps at least three quarters of that gain with a random graph, on two test windows and two stock universes: its gain comes from training budget, pooling over stocks and its learned modules, not from the specific links. In a planted-signal experiment, one model converts a strong neighbour signal into a detectable gain, so its result bounds the value of its graphs, while two others do not learn it at any strength, although a minimal graph model learns it in their own pipelines, so their results describe the models; for HIST the cause is a routing step that ignores which stocks are linked, and with it fixed the real concepts still forecast no better than random ones. A model-free diagnostic, the incremental predictive information in neighbours&#x27; returns, is negligible for the five US benchmark graphs, although their linked firms move together, and rises when a signal is planted.
 
 Comments:
-27 pages, 2 figures, 28 tables
+27 pages, 2 figures, 29 tables
 
 Primary category: cs.LG (Machine Learning)
 Cross-list: q-fin.ST (Statistical Finance), stat.ML (Machine Learning)
@@ -75,22 +75,22 @@ paired difference in daily rank correlation is estimated over training
 seeds and test days. We apply the test to three published models: RSR on
 NYSE and NASDAQ, HIST on CSI300 and RT-GCN on NASDAQ. The real graph
 forecasts no better than a random graph in any of these four cells, and
-no better than the same model without graph links. HIST, the one model
-that gains over its sequence-only base (0.012 in daily rank
-correlation), keeps at least three quarters of that gain with a random
-graph, on two test windows and two stock universes: its gain comes from
-training budget, pooling over stocks and its learned modules, not from
-the specific links. In a planted-signal experiment, one model converts a
-strong neighbour signal into a detectable gain, so its result bounds the
-value of its graphs, while two others do not learn it at any strength,
-although a minimal graph model learns it in their own pipelines, so
-their results describe the models; for one of them the cause is a
-routing step that ignores which stocks are linked. On NYSE the
-reproduced model has too little skill for equivalence to be established.
-A model-free diagnostic, the incremental predictive information in
-neighbours’ returns, is negligible for the five US benchmark graphs,
-although their linked firms move together, and rises when a signal is
-planted.</p>
+no better than the same model without graph links; in one cell the model
+has too little skill to judge. HIST, the one model that gains over its
+sequence-only base (0.012 in daily rank correlation), keeps at least
+three quarters of that gain with a random graph, on two test windows and
+two stock universes: its gain comes from training budget, pooling over
+stocks and its learned modules, not from the specific links. In a
+planted-signal experiment, one model converts a strong neighbour signal
+into a detectable gain, so its result bounds the value of its graphs,
+while two others do not learn it at any strength, although a minimal
+graph model learns it in their own pipelines, so their results describe
+the models; for HIST the cause is a routing step that ignores which
+stocks are linked, and with it fixed the real concepts still forecast no
+better than random ones. A model-free diagnostic, the incremental
+predictive information in neighbours’ returns, is negligible for the
+five US benchmark graphs, although their linked firms move together, and
+rises when a signal is planted.</p>
 
 <p class="keywords"><b>Keywords:</b> forecast evaluation; placebo test; graph neural networks; stock return prediction; equivalence testing; reproducibility</p></div>
 <h1 id="sec:intro">Introduction</h1>
@@ -179,15 +179,18 @@ daily rank correlation, the rank IC), and a random concept graph retains
 at least three quarters of that gain, on its published test period, on
 an earlier one and on a second stock universe: the gain comes from
 HIST’s training budget, its pooling over any grouping of stocks and its
-learned modules, not from the predefined concepts. For RSR on NYSE the
-reproduced model has almost no skill (rank IC 0.004), so equivalence
-cannot be established there, and the industry graph does not improve on
-the model without cross-firm links. In that cell a placebo that shuffles
-firm labels within the graph’s topology forecasts worse than the real
-graph (by 0.009, <span class="math inline">\(q=0.011\)</span>), an
-effect that weakens under a stricter training split and does not recur
-on a second test year (Section <a href="#sec:results"
-data-reference-type="ref" data-reference="sec:results">5</a>).</p>
+learned modules, not from the predefined concepts. A version of HIST
+that reads only each stock’s own concepts, and that learns a planted
+signal along them, also forecasts no better with the real concepts than
+with random ones. For RSR on NYSE the reproduced model has almost no
+skill (rank IC 0.004), so equivalence cannot be established there, and
+the industry graph does not improve on the model without cross-firm
+links. In that cell a placebo that shuffles firm labels within the
+graph’s topology forecasts worse than the real graph (by 0.009, <span
+class="math inline">\(q=0.011\)</span>), an effect that weakens under a
+stricter training split and does not recur on a second test year
+(Section <a href="#sec:results" data-reference-type="ref"
+data-reference="sec:results">5</a>).</p>
 <p>A null result is only informative if the test can detect an effect.
 We therefore plant a relational signal into the returns of every market,
 built from each firm’s real-graph neighbours and orthogonal to the
@@ -861,14 +864,16 @@ href="#ref-monteromanso2021principles"
 role="doc-biblioref">Montero-Manso and Hyndman 2021</a>; <a
 href="#ref-semenoglou2021investigating" role="doc-biblioref">Semenoglou
 et al. 2021</a>)</span>.</p>
-<p>The gain splits into three parts: an LSTM trained further with HIST’s
-optimisation budget gains 0.005 over the base (95% CI [0.003, 0.007]),
-and HIST without its hidden-concept module and without concept links
-gains the same 0.005; concept links add a further 0.004, whether the
-concepts are real or random; and the hidden-concept module adds the
-remaining 0.002 (95% CI [<span class="math inline">\(-\)</span>0.0003,
-0.0051]). Removing HIST’s learned hidden-concept module confirms this:
-the real concepts then differ from random ones by <span
+<p>Point estimates split the gain into three parts: an LSTM trained
+further with HIST’s optimisation budget gains 0.005 over the base (95%
+CI [0.003, 0.007]), as does HIST without its hidden-concept module and
+without concept links (0.005, [0.003, 0.008]); concept links add 0.004
+([0.0001, 0.0080]), whether the concepts are real or random; and the
+hidden-concept module adds 0.002 ([<span
+class="math inline">\(-\)</span>0.0003, 0.0051]). The last two intervals
+are wide, so the data fix the sum of these two parts more precisely than
+either part. Removing HIST’s learned hidden-concept module confirms
+this: the real concepts then differ from random ones by <span
 class="math inline">\(-0.0002\)</span> (95% CI [<span
 class="math inline">\(-\)</span>0.0009, 0.0005]), and a random grouping
 of stocks serves as well as the curated one (Supplement, Section <a
@@ -887,12 +892,12 @@ beats no placebo in either market: real minus random is <span
 class="math inline">\(-0.0011\)</span> (95% CI [<span
 class="math inline">\(-\)</span>0.0030, 0.0007]) on NASDAQ and <span
 class="math inline">\(-0.010\)</span> ([<span
-class="math inline">\(-\)</span>0.021, 0.0001]) on NYSE, where the real
-graph is marginally worse than the random placebo (90% interval [<span
+class="math inline">\(-\)</span>0.021, 0.0001]) on NYSE, where the 90%
+interval against the random placebo, [<span
 class="math inline">\(-\)</span>0.019, <span
-class="math inline">\(-\)</span>0.002]), and on NASDAQ the graph without
-cross-firm links forecasts better than the real graph (<span
-class="math inline">\(-0.0043\)</span>, [<span
+class="math inline">\(-\)</span>0.002], lies below zero, and on NASDAQ
+the graph without cross-firm links forecasts better than the real graph
+(<span class="math inline">\(-0.0043\)</span>, [<span
 class="math inline">\(-\)</span>0.0092, <span
 class="math inline">\(-\)</span>0.0009], <span
 class="math inline">\(q=0.022\)</span>; Supplement, Table <a
@@ -987,9 +992,11 @@ class="math inline">\(\rho=0.10\)</span>) with the planted term, against
 class="math inline">\(\rho=0.05\)</span> its advantage over the random
 placebo (0.0063) equals the minimum detectable effect of the unplanted
 design (0.0064); at <span class="math inline">\(\rho=0.10\)</span>
-(0.029) it is more than four times larger. The test therefore resolves a
-relational signal once the trained model converts it into a rank-IC gain
-of about 0.006 on NYSE and 0.0035 on NASDAQ.</p>
+(0.029) it is more than four times larger. A relational signal is
+therefore resolved once the trained model converts it into a rank-IC
+gain above the minimum detectable effect, 0.0064 on NYSE and 0.0035 on
+NASDAQ; at <span class="math inline">\(\rho=0.05\)</span> RSR’s gain
+sits at this threshold and is not detected.</p>
 <h4 id="a-lead-lag-signal">A lead-lag signal</h4>
 <p>The embedding source is the most favourable case, so we repeat the
 control with the return-based signal (Table <a href="#tab:plantmodels"
@@ -1090,22 +1097,37 @@ class="math inline">\(-\)</span>0.0008, 0.0018]). HIST’s similarity
 routing is therefore what makes its forecasts insensitive to which
 stocks share a concept, real or random (Supplement, Table <a
 href="#tab:memroute" data-reference-type="ref"
-data-reference="tab:memroute">23</a>).</p>
+data-reference="tab:memroute">23</a>). On the unplanted data, the
+member-routing HIST gains nothing from the real concepts either: real
+minus random is <span class="math inline">\(-0.0010\)</span> (95% CI
+[<span class="math inline">\(-\)</span>0.0035, 0.0015], ten seeds; 90%
+bound 0.0030, 5% of its rank IC of 0.063), and for the minimal graph
+model it is <span class="math inline">\(-0.0001\)</span> ([<span
+class="math inline">\(-\)</span>0.0021, 0.0017]). Both gain over the
+LSTM base by the same amount with random concepts as with real ones
+(member routing 0.009 and 0.008, minimal model 0.005 for both;
+Supplement, Table <a href="#tab:unplanted" data-reference-type="ref"
+data-reference="tab:unplanted">24</a>). A model that does carry a
+neighbour-mean signal along the concepts thus finds none in the curated
+concepts.</p>
 <h4 id="what-the-control-shows">What the control shows</h4>
 <p>For RSR, which separates the real graph from its placebos once a
 strong planted signal runs along it, placebo equivalence shows that the
 model extracts no gain above the minimum detectable effect from its
-published graphs. It does not exclude graph-borne information that the
-model fails to convert into such a gain: on NYSE a lead-lag signal with
-an oracle rank IC of 0.07 goes undetected, while one of 0.10 is
-detected, and on NASDAQ so does, against the random placebo, a signal
-confined to the 13% of linked firms.</p>
+published graphs. The signals the test detects set its resolution: on
+NYSE a lead-lag signal with an oracle rank IC of 0.10 is detected and
+one of 0.07 is not, and on NASDAQ a signal confined to the 13% of linked
+firms is not detected against the random placebo. These oracle values
+exceed the total rank IC of the strongest CSI300 benchmark models (0.05
+to 0.07), so the bound applies to relational effects of that size;
+weaker graph-borne information lies below the resolution of the
+test.</p>
 <div id="tab:plantmodels">
 <div class="table-wrap"><table>
 <caption>Positive control across models: real graph minus
 structure-matched placebo, daily rank IC (RSR 20 seeds, HIST and RT-GCN
 ten). On NASDAQ (RSR) the planted term reaches the 13% of firms with a
-real link. –: not run. <span class="math inline">\(^{*}\)</span>:
+real link. n/a: not run. <span class="math inline">\(^{*}\)</span>:
 Benjamini-Hochberg <span class="math inline">\(q&lt;0.05\)</span> within
 the cell, two-way bootstrap.</caption>
 <thead>
@@ -1153,8 +1175,8 @@ class="math inline">\(^{*}\)</span></td>
 <td style="text-align: left;">0.07</td>
 <td style="text-align: right;">0.0090<span
 class="math inline">\(^{*}\)</span></td>
-<td style="text-align: right;">–</td>
-<td style="text-align: right;">–</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
@@ -1183,8 +1205,8 @@ class="math inline">\(^{*}\)</span></td>
 <td style="text-align: left;">return</td>
 <td style="text-align: left;">0.07</td>
 <td style="text-align: right;">0.0001</td>
-<td style="text-align: right;">–</td>
-<td style="text-align: right;">–</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
@@ -1200,9 +1222,11 @@ class="math inline">\(^{*}\)</span></td>
 <td style="text-align: left;">HIST, CSI300</td>
 <td style="text-align: left;">return</td>
 <td style="text-align: left;">0.05</td>
-<td style="text-align: right;">-0.0003</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0003</td>
 <td style="text-align: right;">0.0005</td>
-<td style="text-align: right;">-0.0003</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0003</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
@@ -1216,9 +1240,10 @@ class="math inline">\(^{*}\)</span></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">return</td>
 <td style="text-align: left;">0.30</td>
-<td style="text-align: right;">-0.0006</td>
-<td style="text-align: right;">–</td>
-<td style="text-align: right;">–</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0006</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">RT-GCN, NASDAQ</td>
@@ -1226,7 +1251,8 @@ class="math inline">\(^{*}\)</span></td>
 <td style="text-align: left;">0.05</td>
 <td style="text-align: right;">0.0001</td>
 <td style="text-align: right;">0.0000</td>
-<td style="text-align: right;">-0.0007</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0007</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
@@ -1241,8 +1267,8 @@ class="math inline">\(^{*}\)</span></td>
 <td style="text-align: left;">return</td>
 <td style="text-align: left;">0.30</td>
 <td style="text-align: right;">0.0010</td>
-<td style="text-align: right;">–</td>
-<td style="text-align: right;">–</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
 </tr>
 </tbody>
 </table></div>
@@ -1428,19 +1454,20 @@ features beat no-graph, random-graph or label-permuted features in none
 of 36 comparisons (Supplement, Section <a href="#sec:supp_relfeat"
 data-reference-type="ref" data-reference="sec:supp_relfeat">9.7</a>).
 Planting a signal raises <span class="math inline">\(L\)</span> to 0.050
-to 0.131. Second, <span class="math inline">\(L\)</span> and not
-co-movement tracks the forecaster’s gain. Linked firms co-move in all
-five graphs (<span class="math inline">\(C\)</span> from 0.082 to
-0.218), and the graph whose firms co-move most, NYSE industry, carries
-no more information than the others: its <span
-class="math inline">\(L\)</span> and <span
+to 0.131. Second, co-movement does not indicate predictive information.
+Linked firms co-move in all five graphs (<span
+class="math inline">\(C\)</span> from 0.082 to 0.218), and the graph
+whose firms co-move most, NYSE industry, carries no more information
+than the others: its <span class="math inline">\(L\)</span> and <span
 class="math inline">\(G\)</span> are zero; planting a signal changes
-<span class="math inline">\(C\)</span> little (by at most 0.015) and
-raises <span class="math inline">\(L\)</span>, and RSR’s gain appears
-where <span class="math inline">\(L\)</span> is largest. Third, in the
-planted rows the trained model’s gain stays well below the information
-available: where a ridge forecast with neighbour returns gains 0.131 in
-rank IC, RSR gains 0.023, and at <span
+<span class="math inline">\(C\)</span> little (by at most 0.015). <span
+class="math inline">\(L\)</span> is built on the neighbour-mean return
+through which the lead-lag signal is planted, so its rise in the planted
+rows checks the measure; the unplanted rows, where <span
+class="math inline">\(L\)</span> is close to zero, carry the finding.
+Third, in the planted rows the trained model’s gain stays well below the
+information available: where a ridge forecast with neighbour returns
+gains 0.131 in rank IC, RSR gains 0.023, and at <span
 class="math inline">\(L=0.05\)</span> its gain is not detectable. A
 graph helps a forecaster when it carries incremental predictive
 information and the model’s graph channel converts it; the benchmark
@@ -1454,9 +1481,14 @@ forecast encompassing, portfolio Sharpe ratios and RSR’s published
 metrics do not separate the real graph from the random placebo in any
 cell (Supplement, Section <a href="#sec:supp_secondary"
 data-reference-type="ref" data-reference="sec:supp_secondary">9.8</a>).
-The forecast-comparison tests have power similar to the primary test;
-the portfolio comparisons have little, so they add no evidence of their
-own.</p>
+The 90% model confidence set on rank IC holds the real graph and the
+random placebo together on NASDAQ (RSR) and excludes both in the other
+three cells, where it keeps the no-graph base model, the graph without
+cross-firm links and uniform mixing (NYSE), the correlation-matched
+placebo alone (CSI300), and the degree-preserving placebo and uniform
+mixing (RT-GCN). The forecast-comparison tests have power similar to the
+primary test; the portfolio comparisons have little, so they add no
+evidence of their own.</p>
 <h2 id="equivalence-bounds">Equivalence bounds</h2>
 <p>Failing to reject a difference is not evidence of equivalence <span
 class="citation" data-cites="lakens2017equivalence">(<a
@@ -1505,7 +1537,7 @@ data-reference-type="ref" data-reference="sec:supp_protocol">9.1</a>).
 The NASDAQ correlation-matched comparison shows the other case, a
 difference that is distinguishable from zero and negligible: its 90%
 interval is <span class="math inline">\([0.0002, 0.0022]\)</span>, which
-excludes zero and lies within 8% of the model’s rank IC, while at the
+excludes zero and lies within 7.5% of the model’s rank IC, while at the
 95% level of the primary test the difference is not significant (<span
 class="math inline">\(q=0.16\)</span>). The minimum detectable advantage
 over the random placebo is 0.0035 (NASDAQ, RSR), 0.0033 (CSI300) and
@@ -1578,8 +1610,10 @@ class="math inline">\(\delta_{\min}\)</span> / rank IC</th>
 <td style="text-align: left;">NYSE (RSR)</td>
 <td style="text-align: left;">Random</td>
 <td style="text-align: right;">0.0039</td>
-<td style="text-align: right;">-0.0010</td>
-<td style="text-align: right;">[-0.0047, 0.0029]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0010</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0047, 0.0029]</td>
 <td style="text-align: right;">0.0047</td>
 <td style="text-align: right;">120.9%</td>
 <td style="text-align: center;">no</td>
@@ -1589,8 +1623,10 @@ class="math inline">\(\delta_{\min}\)</span> / rank IC</th>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Degree-preserving</td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">-0.0011</td>
-<td style="text-align: right;">[-0.0050, 0.0029]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0011</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0050, 0.0029]</td>
 <td style="text-align: right;">0.0050</td>
 <td style="text-align: right;">127.5%</td>
 <td style="text-align: center;">no</td>
@@ -1600,8 +1636,10 @@ class="math inline">\(\delta_{\min}\)</span> / rank IC</th>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Correlation-matched</td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">-0.0018</td>
-<td style="text-align: right;">[-0.0054, 0.0019]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0018</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0054, 0.0019]</td>
 <td style="text-align: right;">0.0054</td>
 <td style="text-align: right;">138.1%</td>
 <td style="text-align: center;">no</td>
@@ -1611,8 +1649,10 @@ class="math inline">\(\delta_{\min}\)</span> / rank IC</th>
 <td style="text-align: left;">NASDAQ (RSR)</td>
 <td style="text-align: left;">Random</td>
 <td style="text-align: right;">0.0297</td>
-<td style="text-align: right;">-0.0005</td>
-<td style="text-align: right;">[-0.0027, 0.0014]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0005</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0027, 0.0014]</td>
 <td style="text-align: right;">0.0027</td>
 <td style="text-align: right;">9.0%</td>
 <td style="text-align: center;">yes</td>
@@ -1623,7 +1663,8 @@ class="math inline">\(\delta_{\min}\)</span> / rank IC</th>
 <td style="text-align: left;">Degree-preserving</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;">0.0002</td>
-<td style="text-align: right;">[-0.0010, 0.0014]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0010, 0.0014]</td>
 <td style="text-align: right;">0.0014</td>
 <td style="text-align: right;">4.8%</td>
 <td style="text-align: center;">yes</td>
@@ -1645,7 +1686,8 @@ class="math inline">\(\delta_{\min}\)</span> / rank IC</th>
 <td style="text-align: left;">Random</td>
 <td style="text-align: right;">0.0661</td>
 <td style="text-align: right;">0.0000</td>
-<td style="text-align: right;">[-0.0018, 0.0020]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0018, 0.0020]</td>
 <td style="text-align: right;">0.0020</td>
 <td style="text-align: right;">3.0%</td>
 <td style="text-align: center;">yes</td>
@@ -1656,7 +1698,8 @@ class="math inline">\(\delta_{\min}\)</span> / rank IC</th>
 <td style="text-align: left;">Degree-preserving</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;">0.0004</td>
-<td style="text-align: right;">[-0.0010, 0.0018]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0010, 0.0018]</td>
 <td style="text-align: right;">0.0018</td>
 <td style="text-align: right;">2.8%</td>
 <td style="text-align: center;">yes</td>
@@ -1666,8 +1709,10 @@ class="math inline">\(\delta_{\min}\)</span> / rank IC</th>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Correlation-matched</td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">-0.0011</td>
-<td style="text-align: right;">[-0.0024, 0.0001]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0011</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0024, 0.0001]</td>
 <td style="text-align: right;">0.0024</td>
 <td style="text-align: right;">3.6%</td>
 <td style="text-align: center;">yes</td>
@@ -1678,7 +1723,8 @@ class="math inline">\(\delta_{\min}\)</span> / rank IC</th>
 <td style="text-align: left;">Random</td>
 <td style="text-align: right;">0.0374</td>
 <td style="text-align: right;">0.0005</td>
-<td style="text-align: right;">[-0.0015, 0.0024]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0015, 0.0024]</td>
 <td style="text-align: right;">0.0024</td>
 <td style="text-align: right;">6.3%</td>
 <td style="text-align: center;">yes</td>
@@ -1688,8 +1734,10 @@ class="math inline">\(\delta_{\min}\)</span> / rank IC</th>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Degree-preserving</td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">-0.0014</td>
-<td style="text-align: right;">[-0.0038, 0.0007]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0014</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0038, 0.0007]</td>
 <td style="text-align: right;">0.0038</td>
 <td style="text-align: right;">10.3%</td>
 <td style="text-align: center;">no</td>
@@ -1700,7 +1748,8 @@ class="math inline">\(\delta_{\min}\)</span> / rank IC</th>
 <td style="text-align: left;">Correlation-matched</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;">0.0008</td>
-<td style="text-align: right;">[-0.0019, 0.0037]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0019, 0.0037]</td>
 <td style="text-align: right;">0.0037</td>
 <td style="text-align: right;">9.8%</td>
 <td style="text-align: center;">yes</td>
@@ -1740,21 +1789,20 @@ HIST’s gain on CSI300 comes from architecture, training and pooling over
 any concept grouping. For RSR the like-for-like control is the placebo
 without cross-firm links, which keeps the authors’ pretrained
 embeddings; the Rank-LSTM base also differs in how it is trained. On
-NYSE there is an indication that the identities of the links matter
-given the graph’s shape, but the graph adds nothing over a graph without
-cross-firm links. In the other cells the gain does not depend on the
-identities of the curated links: a random graph with the same number of
-links delivers forecasts that are statistically indistinguishable, and
-for HIST, the one model with a gain over its base, retains at least
-three quarters of that gain on both test windows and in both stock
-universes. The audit speaks to the supplied edges under these models and
-benchmarks; it does not establish that economic relations carry no
-predictive information, and Section <a href="#sec:poscontrol"
-data-reference-type="ref" data-reference="sec:poscontrol">5.2</a> shows
-that whether a model can use such information depends on the model.
-Industry, Wikidata and concept relations are cheap to collect, so their
-equivalence to placebos bears on attribution and on where modelling
-effort pays off.</p>
+NYSE an arbitrary membership of the same shape forecasts worse than the
+industry graph, an effect that does not recur in 2016, and the graph
+adds nothing over a graph without cross-firm links. In the other cells
+the gain does not depend on the identities of the curated links: a
+random graph with the same number of links delivers forecasts that are
+statistically indistinguishable, and for HIST, the one model with a gain
+over its base, retains at least three quarters of that gain on both test
+windows and in both stock universes. The audit measures the value of the
+supplied edges under these models and benchmarks; whether a model can
+use relational information depends on the model and on the strength of
+the signal (Section <a href="#sec:poscontrol" data-reference-type="ref"
+data-reference="sec:poscontrol">5.2</a>). Industry, Wikidata and concept
+relations are cheap to collect, so their equivalence to placebos bears
+on attribution and on where modelling effort pays off.</p>
 <h4 id="recommendations">Recommendations</h4>
 <p>We recommend that relational forecasting papers report, alongside the
 sequence-only baseline, a random placebo and a label-permutation placebo
@@ -1815,12 +1863,13 @@ model forecasts detectably better with its graph than without cross-firm
 links, and the one model that gains over its sequence-only base, HIST,
 keeps at least three quarters of that gain with a random concept graph,
 on its published test period, on a second one and on a second stock
-universe; its gain does not come from the predefined concepts. On NYSE
-the label-permutation placebo indicates that industry membership carries
-information relative to an arbitrary membership of the same shape, an
-effect that weakens under a stricter training split and does not recur
-in a second test year, while the industry graph adds nothing over a
-graph without cross-firm links.</p>
+universe; its gain does not come from the predefined concepts, and a
+version of HIST that learns relational signals along its concepts finds
+no value in them either. On NYSE an arbitrary membership of the same
+shape as the industry graph forecasts worse than the real one, an effect
+that weakens under a stricter training split and does not recur in a
+second test year, while the industry graph adds nothing over a graph
+without cross-firm links.</p>
 <p>A planted-signal control separates two reasons: RSR converts a strong
 planted neighbour signal into a detectable gain, so it draws no gain
 above the test’s resolution from its published graphs, while HIST and
@@ -1920,9 +1969,12 @@ placebo shares only a chance fraction of the real links (9% on NYSE,
 0.2% on NASDAQ, 5% for RT-GCN). On graphs built from dense industry
 blocks the degree sequence nearly determines the links, so the
 degree-preserving placebo keeps 77% (NYSE) and 75% (NASDAQ) of the real
-links in the RSR cells and 32% in the RT-GCN cell; for HIST it keeps 2%
-of the links in concepts with two or more stocks. HIST’s
-correlation-matched placebo keeps one true member per concept and
+links in the RSR cells and 32% in the RT-GCN cell (this overlap is the
+same from 10 to 300 attempted swaps per link, up to 23 accepted swaps
+per link on NYSE and 49 on NASDAQ, so it reflects the degree sequence
+and not incomplete mixing; <code>equity/degree_mixing.py</code>); for
+HIST it keeps 2% of the links in concepts with two or more stocks.
+HIST’s correlation-matched placebo keeps one true member per concept and
 retains 68% of the real links. The random placebo is the one
 structure-changing placebo whose overlap with the real graph is at
 chance level by construction, so it is the cleanest null, and we read
@@ -1979,7 +2031,7 @@ market for one loss or portfolio. For RSR we report the same paired
 comparisons on the metrics of the original paper, top-<span
 class="math inline">\(k\)</span> returns and the mean reciprocal rank
 (Table <a href="#tab:pubmetrics" data-reference-type="ref"
-data-reference="tab:pubmetrics">24</a>); Sharpe-ratio comparisons use a
+data-reference="tab:pubmetrics">25</a>); Sharpe-ratio comparisons use a
 day-block bootstrap on seed-averaged portfolios.</p>
 <p>With ten seeds a <span class="math inline">\(t\)</span>-based
 interval in place of the percentile interval widens the bounds against
@@ -2173,8 +2225,10 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <tr class="odd">
 <td style="text-align: left;">NYSE (RSR-I, industry)</td>
 <td style="text-align: left;">Random</td>
-<td style="text-align: right;">-0.0010</td>
-<td style="text-align: right;">[-0.0053, 0.0037]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0010</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0053, 0.0037]</td>
 <td style="text-align: right;">0.644</td>
 <td style="text-align: right;">0.646</td>
 <td style="text-align: left;">not significant</td>
@@ -2182,8 +2236,10 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Degree-preserving</td>
-<td style="text-align: right;">-0.0011</td>
-<td style="text-align: right;">[-0.0059, 0.0037]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0011</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0059, 0.0037]</td>
 <td style="text-align: right;">0.646</td>
 <td style="text-align: right;">0.646</td>
 <td style="text-align: left;">not significant</td>
@@ -2191,8 +2247,10 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Correlation-matched</td>
-<td style="text-align: right;">-0.0018</td>
-<td style="text-align: right;">[-0.0060, 0.0027]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0018</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0060, 0.0027]</td>
 <td style="text-align: right;">0.420</td>
 <td style="text-align: right;">0.610</td>
 <td style="text-align: left;">not significant</td>
@@ -2209,8 +2267,10 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Uniform mixing</td>
-<td style="text-align: right;">-0.0026</td>
-<td style="text-align: right;">[-0.0095, 0.0042]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0026</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0095, 0.0042]</td>
 <td style="text-align: right;">0.436</td>
 <td style="text-align: right;">0.610</td>
 <td style="text-align: left;">not significant</td>
@@ -2218,8 +2278,11 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No cross-firm links</td>
-<td style="text-align: right;">-0.0046</td>
-<td style="text-align: right;">[-0.0084, -0.0004]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0046</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0084, <span
+class="math inline">\(-\)</span>0.0004]</td>
 <td style="text-align: right;">0.037</td>
 <td style="text-align: right;">0.096</td>
 <td style="text-align: left;">not significant</td>
@@ -2227,8 +2290,11 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No-graph base model</td>
-<td style="text-align: right;">-0.0111</td>
-<td style="text-align: right;">[-0.0219, -0.0005]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0111</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0219, <span
+class="math inline">\(-\)</span>0.0005]</td>
 <td style="text-align: right;">0.041</td>
 <td style="text-align: right;">0.096</td>
 <td style="text-align: left;">not significant</td>
@@ -2236,8 +2302,10 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <tr class="even">
 <td style="text-align: left;">NASDAQ (RSR-E, Wikidata)</td>
 <td style="text-align: left;">Random</td>
-<td style="text-align: right;">-0.0005</td>
-<td style="text-align: right;">[-0.0032, 0.0017]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0005</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0032, 0.0017]</td>
 <td style="text-align: right;">0.759</td>
 <td style="text-align: right;">0.784</td>
 <td style="text-align: left;">not significant</td>
@@ -2246,7 +2314,8 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Degree-preserving</td>
 <td style="text-align: right;">0.0002</td>
-<td style="text-align: right;">[-0.0014, 0.0019]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0014, 0.0019]</td>
 <td style="text-align: right;">0.768</td>
 <td style="text-align: right;">0.784</td>
 <td style="text-align: left;">not significant</td>
@@ -2264,7 +2333,8 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Label permutation</td>
 <td style="text-align: right;">0.0004</td>
-<td style="text-align: right;">[-0.0009, 0.0016]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0009, 0.0016]</td>
 <td style="text-align: right;">0.537</td>
 <td style="text-align: right;">0.784</td>
 <td style="text-align: left;">not significant</td>
@@ -2282,8 +2352,10 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No cross-firm links</td>
-<td style="text-align: right;">-0.0005</td>
-<td style="text-align: right;">[-0.0041, 0.0033]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0005</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0041, 0.0033]</td>
 <td style="text-align: right;">0.784</td>
 <td style="text-align: right;">0.784</td>
 <td style="text-align: left;">not significant</td>
@@ -2291,8 +2363,10 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No-graph base model</td>
-<td style="text-align: right;">-0.0042</td>
-<td style="text-align: right;">[-0.0155, 0.0075]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0042</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0155, 0.0075]</td>
 <td style="text-align: right;">0.450</td>
 <td style="text-align: right;">0.784</td>
 <td style="text-align: left;">not significant</td>
@@ -2301,7 +2375,8 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <td style="text-align: left;">CSI300 (HIST, concepts)</td>
 <td style="text-align: left;">Random</td>
 <td style="text-align: right;">0.0000</td>
-<td style="text-align: right;">[-0.0022, 0.0025]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0022, 0.0025]</td>
 <td style="text-align: right;">0.975</td>
 <td style="text-align: right;">0.975</td>
 <td style="text-align: left;">not significant</td>
@@ -2310,7 +2385,8 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Degree-preserving</td>
 <td style="text-align: right;">0.0004</td>
-<td style="text-align: right;">[-0.0013, 0.0021]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0013, 0.0021]</td>
 <td style="text-align: right;">0.570</td>
 <td style="text-align: right;">0.854</td>
 <td style="text-align: left;">not significant</td>
@@ -2318,8 +2394,10 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Correlation-matched</td>
-<td style="text-align: right;">-0.0011</td>
-<td style="text-align: right;">[-0.0027, 0.0004]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0011</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0027, 0.0004]</td>
 <td style="text-align: right;">0.137</td>
 <td style="text-align: right;">0.293</td>
 <td style="text-align: left;">not significant</td>
@@ -2327,8 +2405,10 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Label permutation</td>
-<td style="text-align: right;">-0.0002</td>
-<td style="text-align: right;">[-0.0020, 0.0018]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0002</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0020, 0.0018]</td>
 <td style="text-align: right;">0.841</td>
 <td style="text-align: right;">0.975</td>
 <td style="text-align: left;">not significant</td>
@@ -2337,7 +2417,8 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No cross-firm links</td>
 <td style="text-align: right;">0.0021</td>
-<td style="text-align: right;">[-0.0008, 0.0051]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0008, 0.0051]</td>
 <td style="text-align: right;">0.146</td>
 <td style="text-align: right;">0.293</td>
 <td style="text-align: left;">not significant</td>
@@ -2358,7 +2439,8 @@ class="math inline">\(&lt;\)</span>0.001</td>
 Wikidata)</td>
 <td style="text-align: left;">Random</td>
 <td style="text-align: right;">0.0005</td>
-<td style="text-align: right;">[-0.0019, 0.0028]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0019, 0.0028]</td>
 <td style="text-align: right;">0.640</td>
 <td style="text-align: right;">0.674</td>
 <td style="text-align: left;">not significant</td>
@@ -2366,8 +2448,10 @@ Wikidata)</td>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Degree-preserving</td>
-<td style="text-align: right;">-0.0014</td>
-<td style="text-align: right;">[-0.0045, 0.0012]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0014</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0045, 0.0012]</td>
 <td style="text-align: right;">0.279</td>
 <td style="text-align: right;">0.674</td>
 <td style="text-align: left;">not significant</td>
@@ -2376,7 +2460,8 @@ Wikidata)</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Correlation-matched</td>
 <td style="text-align: right;">0.0008</td>
-<td style="text-align: right;">[-0.0025, 0.0045]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0025, 0.0045]</td>
 <td style="text-align: right;">0.634</td>
 <td style="text-align: right;">0.674</td>
 <td style="text-align: left;">not significant</td>
@@ -2385,7 +2470,8 @@ Wikidata)</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Label permutation</td>
 <td style="text-align: right;">0.0006</td>
-<td style="text-align: right;">[-0.0023, 0.0036]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0023, 0.0036]</td>
 <td style="text-align: right;">0.674</td>
 <td style="text-align: right;">0.674</td>
 <td style="text-align: left;">not significant</td>
@@ -2394,7 +2480,8 @@ Wikidata)</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Uniform mixing</td>
 <td style="text-align: right;">0.0013</td>
-<td style="text-align: right;">[-0.0030, 0.0074]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0030, 0.0074]</td>
 <td style="text-align: right;">0.653</td>
 <td style="text-align: right;">0.674</td>
 <td style="text-align: left;">not significant</td>
@@ -2403,7 +2490,8 @@ Wikidata)</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No cross-firm links</td>
 <td style="text-align: right;">0.0008</td>
-<td style="text-align: right;">[-0.0016, 0.0038]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0016, 0.0038]</td>
 <td style="text-align: right;">0.563</td>
 <td style="text-align: right;">0.674</td>
 <td style="text-align: left;">not significant</td>
@@ -2529,7 +2617,7 @@ model alone the second. A forecast-encompassing regression agrees: on
 NYSE the real-graph forecast carries weight beyond the label-permuted
 forecast (<span class="math inline">\(t=3.1\)</span>) and none beyond
 the random-graph forecast (Table <a href="#tab:encompass"
-data-reference-type="ref" data-reference="tab:encompass">25</a>). Under
+data-reference-type="ref" data-reference="tab:encompass">26</a>). Under
 the strict split the effect is smaller: with the validation period held
 out of every training window, the gap over the same ten seeds falls from
 0.0092 (95% CI [0.0028, 0.0165]) to 0.0052 ([<span
@@ -2622,7 +2710,8 @@ class="math inline">\(\rho=0.10\)</span></th>
 <tr class="odd">
 <td style="text-align: left;">NYSE</td>
 <td style="text-align: left;">Random</td>
-<td style="text-align: right;">-0.0010</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0010</td>
 <td style="text-align: right;">0.0011</td>
 <td style="text-align: right;">0.0063</td>
 <td style="text-align: right;">0.0289<span
@@ -2631,7 +2720,8 @@ class="math inline">\(^{*}\)</span></td>
 <tr class="even">
 <td style="text-align: left;">NYSE</td>
 <td style="text-align: left;">Degree-preserving</td>
-<td style="text-align: right;">-0.0011</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0011</td>
 <td style="text-align: right;">0.0019</td>
 <td style="text-align: right;">0.0077</td>
 <td style="text-align: right;">0.0282<span
@@ -2640,7 +2730,8 @@ class="math inline">\(^{*}\)</span></td>
 <tr class="odd">
 <td style="text-align: left;">NYSE</td>
 <td style="text-align: left;">Correlation-matched</td>
-<td style="text-align: right;">-0.0018</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0018</td>
 <td style="text-align: right;">0.0005</td>
 <td style="text-align: right;">0.0052</td>
 <td style="text-align: right;">0.0255<span
@@ -2649,7 +2740,8 @@ class="math inline">\(^{*}\)</span></td>
 <tr class="even">
 <td style="text-align: left;">NYSE</td>
 <td style="text-align: left;">Uniform mixing</td>
-<td style="text-align: right;">-0.0026</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0026</td>
 <td style="text-align: right;">0.0003</td>
 <td style="text-align: right;">0.0060</td>
 <td style="text-align: right;">0.0333<span
@@ -2658,8 +2750,10 @@ class="math inline">\(^{*}\)</span></td>
 <tr class="odd">
 <td style="text-align: left;">NYSE</td>
 <td style="text-align: left;">No cross-firm links</td>
-<td style="text-align: right;">-0.0046</td>
-<td style="text-align: right;">-0.0022</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0046</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0022</td>
 <td style="text-align: right;">0.0032</td>
 <td style="text-align: right;">0.0286<span
 class="math inline">\(^{*}\)</span></td>
@@ -2667,17 +2761,22 @@ class="math inline">\(^{*}\)</span></td>
 <tr class="even">
 <td style="text-align: left;">NYSE</td>
 <td style="text-align: left;">No-graph base model</td>
-<td style="text-align: right;">-0.0111</td>
-<td style="text-align: right;">-0.0081</td>
-<td style="text-align: right;">-0.0019</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0111</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0081</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0019</td>
 <td style="text-align: right;">0.0232<span
 class="math inline">\(^{*}\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">NASDAQ</td>
 <td style="text-align: left;">Random</td>
-<td style="text-align: right;">-0.0005</td>
-<td style="text-align: right;">-0.0004</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0005</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0004</td>
 <td style="text-align: right;">0.0007</td>
 <td style="text-align: right;">0.0056<span
 class="math inline">\(^{*}\)</span></td>
@@ -2687,7 +2786,8 @@ class="math inline">\(^{*}\)</span></td>
 <td style="text-align: left;">Degree-preserving</td>
 <td style="text-align: right;">0.0002</td>
 <td style="text-align: right;">0.0002</td>
-<td style="text-align: right;">-0.0002</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0002</td>
 <td style="text-align: right;">0.0022<span
 class="math inline">\(^{*}\)</span></td>
 </tr>
@@ -2715,8 +2815,10 @@ class="math inline">\(^{*}\)</span></td>
 <tr class="odd">
 <td style="text-align: left;">NASDAQ</td>
 <td style="text-align: left;">No cross-firm links</td>
-<td style="text-align: right;">-0.0005</td>
-<td style="text-align: right;">-0.0005</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0005</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0005</td>
 <td style="text-align: right;">0.0005</td>
 <td style="text-align: right;">0.0052<span
 class="math inline">\(^{*}\)</span></td>
@@ -2724,9 +2826,12 @@ class="math inline">\(^{*}\)</span></td>
 <tr class="even">
 <td style="text-align: left;">NASDAQ</td>
 <td style="text-align: left;">No-graph base model</td>
-<td style="text-align: right;">-0.0042</td>
-<td style="text-align: right;">-0.0043</td>
-<td style="text-align: right;">-0.0034</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0042</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0043</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0034</td>
 <td style="text-align: right;">0.0010</td>
 </tr>
 </tbody>
@@ -2779,108 +2884,162 @@ class="math inline">\(h\)</span></th>
 <td style="text-align: left;">Ridge</td>
 <td style="text-align: left;">1</td>
 <td style="text-align: right;">0.0206</td>
-<td style="text-align: left;">-0.0016 [-0.0052, 0.0020]</td>
-<td style="text-align: left;">-0.0016 [-0.0052, 0.0020]</td>
-<td style="text-align: left;">-0.0016 [-0.0052, 0.0020]</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>0.0016 [<span
+class="math inline">\(-\)</span>0.0052, 0.0020]</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>0.0016 [<span
+class="math inline">\(-\)</span>0.0052, 0.0020]</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>0.0016 [<span
+class="math inline">\(-\)</span>0.0052, 0.0020]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">NYSE</td>
 <td style="text-align: left;">Ridge</td>
 <td style="text-align: left;">5</td>
 <td style="text-align: right;">0.0085</td>
-<td style="text-align: left;">-0.0039 [-0.0134, 0.0067]</td>
-<td style="text-align: left;">-0.0039 [-0.0134, 0.0067]</td>
-<td style="text-align: left;">-0.0038 [-0.0133, 0.0067]</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>0.0039 [<span
+class="math inline">\(-\)</span>0.0134, 0.0067]</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>0.0039 [<span
+class="math inline">\(-\)</span>0.0134, 0.0067]</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>0.0038 [<span
+class="math inline">\(-\)</span>0.0133, 0.0067]</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">NYSE</td>
 <td style="text-align: left;">Ridge</td>
 <td style="text-align: left;">20</td>
-<td style="text-align: right;">-0.0058</td>
-<td style="text-align: left;">-0.0250 [-0.0641, 0.0230]</td>
-<td style="text-align: left;">-0.0241 [-0.0622, 0.0230]</td>
-<td style="text-align: left;">-0.0245 [-0.0628, 0.0228]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0058</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>0.0250 [<span
+class="math inline">\(-\)</span>0.0641, 0.0230]</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>0.0241 [<span
+class="math inline">\(-\)</span>0.0622, 0.0230]</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>0.0245 [<span
+class="math inline">\(-\)</span>0.0628, 0.0228]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">NYSE</td>
 <td style="text-align: left;">LightGBM</td>
 <td style="text-align: left;">1</td>
 <td style="text-align: right;">0.0235</td>
-<td style="text-align: left;">0.0018 [-0.0024, 0.0059]</td>
-<td style="text-align: left;">0.0021 [-0.0021, 0.0062]</td>
-<td style="text-align: left;">0.0021 [-0.0021, 0.0063]</td>
+<td style="text-align: left;">0.0018 [<span
+class="math inline">\(-\)</span>0.0024, 0.0059]</td>
+<td style="text-align: left;">0.0021 [<span
+class="math inline">\(-\)</span>0.0021, 0.0062]</td>
+<td style="text-align: left;">0.0021 [<span
+class="math inline">\(-\)</span>0.0021, 0.0063]</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">NYSE</td>
 <td style="text-align: left;">LightGBM</td>
 <td style="text-align: left;">5</td>
 <td style="text-align: right;">0.0159</td>
-<td style="text-align: left;">-0.0007 [-0.0149, 0.0143]</td>
-<td style="text-align: left;">-0.0002 [-0.0143, 0.0147]</td>
-<td style="text-align: left;">-0.0005 [-0.0146, 0.0146]</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>0.0007 [<span
+class="math inline">\(-\)</span>0.0149, 0.0143]</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>0.0002 [<span
+class="math inline">\(-\)</span>0.0143, 0.0147]</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>0.0005 [<span
+class="math inline">\(-\)</span>0.0146, 0.0146]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">NYSE</td>
 <td style="text-align: left;">LightGBM</td>
 <td style="text-align: left;">20</td>
 <td style="text-align: right;">0.0184</td>
-<td style="text-align: left;">0.0020 [-0.0754, 0.0871]</td>
-<td style="text-align: left;">0.0018 [-0.0755, 0.0877]</td>
-<td style="text-align: left;">-0.0002 [-0.0716, 0.0813]</td>
+<td style="text-align: left;">0.0020 [<span
+class="math inline">\(-\)</span>0.0754, 0.0871]</td>
+<td style="text-align: left;">0.0018 [<span
+class="math inline">\(-\)</span>0.0755, 0.0877]</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>0.0002 [<span
+class="math inline">\(-\)</span>0.0716, 0.0813]</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">NASDAQ</td>
 <td style="text-align: left;">Ridge</td>
 <td style="text-align: left;">1</td>
 <td style="text-align: right;">0.0321</td>
-<td style="text-align: left;">-0.0001 [-0.0002, 0.0001]</td>
-<td style="text-align: left;">0.0000 [-0.0002, 0.0002]</td>
-<td style="text-align: left;">0.0000 [-0.0002, 0.0002]</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>0.0001 [<span
+class="math inline">\(-\)</span>0.0002, 0.0001]</td>
+<td style="text-align: left;">0.0000 [<span
+class="math inline">\(-\)</span>0.0002, 0.0002]</td>
+<td style="text-align: left;">0.0000 [<span
+class="math inline">\(-\)</span>0.0002, 0.0002]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">NASDAQ</td>
 <td style="text-align: left;">Ridge</td>
 <td style="text-align: left;">5</td>
 <td style="text-align: right;">0.0178</td>
-<td style="text-align: left;">0.0002 [-0.0004, 0.0007]</td>
-<td style="text-align: left;">0.0003 [-0.0003, 0.0008]</td>
-<td style="text-align: left;">0.0003 [-0.0003, 0.0008]</td>
+<td style="text-align: left;">0.0002 [<span
+class="math inline">\(-\)</span>0.0004, 0.0007]</td>
+<td style="text-align: left;">0.0003 [<span
+class="math inline">\(-\)</span>0.0003, 0.0008]</td>
+<td style="text-align: left;">0.0003 [<span
+class="math inline">\(-\)</span>0.0003, 0.0008]</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">NASDAQ</td>
 <td style="text-align: left;">Ridge</td>
 <td style="text-align: left;">20</td>
 <td style="text-align: right;">0.0336</td>
-<td style="text-align: left;">0.0018 [-0.0005, 0.0044]</td>
-<td style="text-align: left;">0.0021 [-0.0007, 0.0050]</td>
-<td style="text-align: left;">0.0018 [-0.0005, 0.0043]</td>
+<td style="text-align: left;">0.0018 [<span
+class="math inline">\(-\)</span>0.0005, 0.0044]</td>
+<td style="text-align: left;">0.0021 [<span
+class="math inline">\(-\)</span>0.0007, 0.0050]</td>
+<td style="text-align: left;">0.0018 [<span
+class="math inline">\(-\)</span>0.0005, 0.0043]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">NASDAQ</td>
 <td style="text-align: left;">LightGBM</td>
 <td style="text-align: left;">1</td>
 <td style="text-align: right;">0.0306</td>
-<td style="text-align: left;">0.0003 [-0.0011, 0.0017]</td>
-<td style="text-align: left;">0.0005 [-0.0011, 0.0022]</td>
-<td style="text-align: left;">0.0002 [-0.0013, 0.0018]</td>
+<td style="text-align: left;">0.0003 [<span
+class="math inline">\(-\)</span>0.0011, 0.0017]</td>
+<td style="text-align: left;">0.0005 [<span
+class="math inline">\(-\)</span>0.0011, 0.0022]</td>
+<td style="text-align: left;">0.0002 [<span
+class="math inline">\(-\)</span>0.0013, 0.0018]</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">NASDAQ</td>
 <td style="text-align: left;">LightGBM</td>
 <td style="text-align: left;">5</td>
 <td style="text-align: right;">0.0234</td>
-<td style="text-align: left;">0.0035 [-0.0016, 0.0085]</td>
-<td style="text-align: left;">0.0034 [-0.0018, 0.0083]</td>
-<td style="text-align: left;">0.0030 [-0.0023, 0.0081]</td>
+<td style="text-align: left;">0.0035 [<span
+class="math inline">\(-\)</span>0.0016, 0.0085]</td>
+<td style="text-align: left;">0.0034 [<span
+class="math inline">\(-\)</span>0.0018, 0.0083]</td>
+<td style="text-align: left;">0.0030 [<span
+class="math inline">\(-\)</span>0.0023, 0.0081]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">NASDAQ</td>
 <td style="text-align: left;">LightGBM</td>
 <td style="text-align: left;">20</td>
 <td style="text-align: right;">0.0330</td>
-<td style="text-align: left;">-0.0057 [-0.0330, 0.0222]</td>
-<td style="text-align: left;">-0.0019 [-0.0291, 0.0258]</td>
-<td style="text-align: left;">-0.0029 [-0.0304, 0.0250]</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>0.0057 [<span
+class="math inline">\(-\)</span>0.0330, 0.0222]</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>0.0019 [<span
+class="math inline">\(-\)</span>0.0291, 0.0258]</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>0.0029 [<span
+class="math inline">\(-\)</span>0.0304, 0.0250]</td>
 </tr>
 </tbody>
 </table></div>
@@ -2888,8 +3047,8 @@ class="math inline">\(h\)</span></th>
 <h2 id="sec:supp_secondary">Secondary analyses</h2>
 <p>Forecast-comparison tests and portfolio returns are reported in
 Tables <a href="#tab:dm" data-reference-type="ref"
-data-reference="tab:dm">26</a> and <a href="#tab:port"
-data-reference-type="ref" data-reference="tab:port">27</a> and agree
+data-reference="tab:dm">27</a> and <a href="#tab:port"
+data-reference-type="ref" data-reference="tab:port">28</a> and agree
 with the primary test on the random placebo. On the rank IC,
 Diebold-Mariano and Giacomini-White tests find no difference between the
 real graph and the random placebo in any cell; the model confidence set
@@ -2900,13 +3059,13 @@ published on, top-<span class="math inline">\(k\)</span> returns and the
 mean reciprocal rank, the real graph differs from neither the random
 placebo nor the graph without cross-firm links in either market
 (Table <a href="#tab:pubmetrics" data-reference-type="ref"
-data-reference="tab:pubmetrics">24</a>). Forecast-encompassing
+data-reference="tab:pubmetrics">25</a>). Forecast-encompassing
 regressions on the seed-averaged forecasts give the real-graph forecast
 no significant weight beyond the random-graph forecast in the three
 cells with saved forecasts, and a weight with <span
 class="math inline">\(t=10\)</span> once a signal is planted (Table <a
 href="#tab:encompass" data-reference-type="ref"
-data-reference="tab:encompass">25</a>). Two Diebold-Mariano verdicts are
+data-reference="tab:encompass">26</a>). Two Diebold-Mariano verdicts are
 sharper than the primary test’s: the real NYSE graph ranks below the
 graph without cross-firm links and the base model (<span
 class="math inline">\(q=0.036\)</span>), and the real NASDAQ graph above
@@ -3151,7 +3310,8 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <td style="text-align: left;">NASDAQ (RSR)</td>
 <td style="text-align: left;">Correlation-matched</td>
 <td style="text-align: right;">0.0010</td>
-<td style="text-align: right;">[-0.0011, 0.0025]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0011, 0.0025]</td>
 <td style="text-align: right;">0.529</td>
 <td style="text-align: left;">no difference</td>
 </tr>
@@ -3159,7 +3319,8 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Degree-preserving</td>
 <td style="text-align: right;">0.0002</td>
-<td style="text-align: right;">[-0.0002, 0.0005]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0002, 0.0005]</td>
 <td style="text-align: right;">0.535</td>
 <td style="text-align: left;">no difference</td>
 </tr>
@@ -3174,16 +3335,20 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No cross-firm links</td>
-<td style="text-align: right;">-0.0010</td>
-<td style="text-align: right;">[-0.0054, 0.0027]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0010</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0054, 0.0027]</td>
 <td style="text-align: right;">0.716</td>
 <td style="text-align: left;">no difference</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No-graph base model</td>
-<td style="text-align: right;">-0.0072</td>
-<td style="text-align: right;">[-0.0192, 0.0051]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0072</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0192, 0.0051]</td>
 <td style="text-align: right;">0.529</td>
 <td style="text-align: left;">no difference</td>
 </tr>
@@ -3191,15 +3356,18 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Random</td>
 <td style="text-align: right;">0.0001</td>
-<td style="text-align: right;">[-0.0019, 0.0021]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0019, 0.0021]</td>
 <td style="text-align: right;">0.907</td>
 <td style="text-align: left;">no difference</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">NYSE (RSR)</td>
 <td style="text-align: left;">Correlation-matched</td>
-<td style="text-align: right;">-0.0029</td>
-<td style="text-align: right;">[-0.0086, 0.0027]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0029</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0086, 0.0027]</td>
 <td style="text-align: right;">0.612</td>
 <td style="text-align: left;">no difference</td>
 </tr>
@@ -3207,39 +3375,49 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Degree-preserving</td>
 <td style="text-align: right;">0.0004</td>
-<td style="text-align: right;">[-0.0056, 0.0064]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0056, 0.0064]</td>
 <td style="text-align: right;">0.904</td>
 <td style="text-align: left;">no difference</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Uniform mixing</td>
-<td style="text-align: right;">-0.0028</td>
-<td style="text-align: right;">[-0.0117, 0.0066]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0028</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0117, 0.0066]</td>
 <td style="text-align: right;">0.620</td>
 <td style="text-align: left;">no difference</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No cross-firm links</td>
-<td style="text-align: right;">-0.0069</td>
-<td style="text-align: right;">[-0.0134, -0.0011]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0069</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0134, <span
+class="math inline">\(-\)</span>0.0011]</td>
 <td style="text-align: right;">0.151</td>
 <td style="text-align: left;">no difference</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No-graph base model</td>
-<td style="text-align: right;">-0.0068</td>
-<td style="text-align: right;">[-0.0193, 0.0068]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0068</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0193, 0.0068]</td>
 <td style="text-align: right;">0.612</td>
 <td style="text-align: left;">no difference</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Random</td>
-<td style="text-align: right;">-0.0022</td>
-<td style="text-align: right;">[-0.0078, 0.0033]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0022</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0078, 0.0033]</td>
 <td style="text-align: right;">0.612</td>
 <td style="text-align: left;">no difference</td>
 </tr>
@@ -3308,7 +3486,8 @@ class="math inline">\(q_{\mathrm{BH}}\)</span> by resampling design</td>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Random</td>
-<td style="text-align: right;">-0.0005</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0005</td>
 <td style="text-align: right;">0.746</td>
 <td style="text-align: right;">0.763</td>
 <td style="text-align: right;">0.797</td>
@@ -3319,7 +3498,8 @@ class="math inline">\(q_{\mathrm{BH}}\)</span> by resampling design</td>
 <tr class="even">
 <td style="text-align: left;">NYSE (RSR)</td>
 <td style="text-align: left;">Correlation-matched</td>
-<td style="text-align: right;">-0.0018</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0018</td>
 <td style="text-align: right;">0.673</td>
 <td style="text-align: right;">0.637</td>
 <td style="text-align: right;">0.611</td>
@@ -3330,7 +3510,8 @@ class="math inline">\(q_{\mathrm{BH}}\)</span> by resampling design</td>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Degree-preserving</td>
-<td style="text-align: right;">-0.0011</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0011</td>
 <td style="text-align: right;">0.673</td>
 <td style="text-align: right;">0.637</td>
 <td style="text-align: right;">0.611</td>
@@ -3341,7 +3522,8 @@ class="math inline">\(q_{\mathrm{BH}}\)</span> by resampling design</td>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Random</td>
-<td style="text-align: right;">-0.0010</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0010</td>
 <td style="text-align: right;">0.673</td>
 <td style="text-align: right;">0.637</td>
 <td style="text-align: right;">0.611</td>
@@ -3352,7 +3534,8 @@ class="math inline">\(q_{\mathrm{BH}}\)</span> by resampling design</td>
 <tr class="odd">
 <td style="text-align: left;">CSI300 (HIST)</td>
 <td style="text-align: left;">Correlation-matched</td>
-<td style="text-align: right;">-0.0011</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0011</td>
 <td style="text-align: right;">0.420</td>
 <td style="text-align: right;">0.375</td>
 <td style="text-align: right;">0.363</td>
@@ -3396,7 +3579,8 @@ class="math inline">\(q_{\mathrm{BH}}\)</span> by resampling design</td>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Degree-preserving</td>
-<td style="text-align: right;">-0.0014</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0014</td>
 <td style="text-align: right;">0.664</td>
 <td style="text-align: right;">0.639</td>
 <td style="text-align: right;">0.663</td>
@@ -3456,7 +3640,8 @@ class="math inline">\(\Delta\)</span></th>
 <td style="text-align: left;">NYSE (RSR)</td>
 <td style="text-align: left;">Random</td>
 <td style="text-align: right;">0.0019</td>
-<td style="text-align: right;">[-0.0048, 0.0086]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0048, 0.0086]</td>
 <td style="text-align: right;">0.0021</td>
 <td style="text-align: right;">0.0063</td>
 <td style="text-align: right;">0.0003</td>
@@ -3465,7 +3650,8 @@ class="math inline">\(\Delta\)</span></th>
 <td style="text-align: left;">NYSE (RSR)</td>
 <td style="text-align: left;">Degree-preserving</td>
 <td style="text-align: right;">0.0025</td>
-<td style="text-align: right;">[-0.0047, 0.0098]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0047, 0.0098]</td>
 <td style="text-align: right;">0.0004</td>
 <td style="text-align: right;">0.0073</td>
 <td style="text-align: right;">–</td>
@@ -3474,7 +3660,8 @@ class="math inline">\(\Delta\)</span></th>
 <td style="text-align: left;">NASDAQ (RSR)</td>
 <td style="text-align: left;">Random</td>
 <td style="text-align: right;">0.0002</td>
-<td style="text-align: right;">[-0.0021, 0.0029]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0021, 0.0029]</td>
 <td style="text-align: right;">0.0007</td>
 <td style="text-align: right;">0.0022</td>
 <td style="text-align: right;">0.0009</td>
@@ -3483,7 +3670,8 @@ class="math inline">\(\Delta\)</span></th>
 <td style="text-align: left;">NASDAQ (RSR)</td>
 <td style="text-align: left;">Degree-preserving</td>
 <td style="text-align: right;">0.0002</td>
-<td style="text-align: right;">[-0.0001, 0.0005]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0001, 0.0005]</td>
 <td style="text-align: right;">0.0001</td>
 <td style="text-align: right;">0.0001</td>
 <td style="text-align: right;">–</td>
@@ -3527,7 +3715,8 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <td style="text-align: left;">NYSE (RSR)</td>
 <td style="text-align: right;">20</td>
 <td style="text-align: right;">0.0039</td>
-<td style="text-align: right;">-0.0049</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0049</td>
 <td style="text-align: right;">0.0088</td>
 <td style="text-align: right;">[0.0036, 0.0145]</td>
 <td style="text-align: right;">0.0016</td>
@@ -3540,7 +3729,8 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <td style="text-align: right;">0.0297</td>
 <td style="text-align: right;">0.0293</td>
 <td style="text-align: right;">0.0004</td>
-<td style="text-align: right;">[-0.0009, 0.0016]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0009, 0.0016]</td>
 <td style="text-align: right;">0.5372</td>
 <td style="text-align: right;">0.784</td>
 <td style="text-align: right;">0.2%</td>
@@ -3550,8 +3740,10 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">0.0661</td>
 <td style="text-align: right;">0.0662</td>
-<td style="text-align: right;">-0.0002</td>
-<td style="text-align: right;">[-0.0020, 0.0018]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0002</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0020, 0.0018]</td>
 <td style="text-align: right;">0.8412</td>
 <td style="text-align: right;">0.975</td>
 <td style="text-align: right;">0.5%</td>
@@ -3562,7 +3754,8 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <td style="text-align: right;">0.0374</td>
 <td style="text-align: right;">0.0368</td>
 <td style="text-align: right;">0.0006</td>
-<td style="text-align: right;">[-0.0023, 0.0036]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0023, 0.0036]</td>
 <td style="text-align: right;">0.6744</td>
 <td style="text-align: right;">0.674</td>
 <td style="text-align: right;">5.5%</td>
@@ -3571,7 +3764,8 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <td style="text-align: left;">NYSE (RSR), main split, seeds 0 to 9</td>
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">0.0045</td>
-<td style="text-align: right;">-0.0047</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0047</td>
 <td style="text-align: right;">0.0092</td>
 <td style="text-align: right;">[0.0028, 0.0165]</td>
 <td style="text-align: right;">0.0080</td>
@@ -3582,9 +3776,11 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <td style="text-align: left;">NYSE (RSR), strict split</td>
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">0.0048</td>
-<td style="text-align: right;">-0.0004</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0004</td>
 <td style="text-align: right;">0.0052</td>
-<td style="text-align: right;">[-0.0015, 0.0120]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0015, 0.0120]</td>
 <td style="text-align: right;">0.1360</td>
 <td style="text-align: right;">–</td>
 <td style="text-align: right;">9.1%</td>
@@ -3624,64 +3820,81 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <tr class="odd">
 <td style="text-align: left;">NYSE</td>
 <td style="text-align: left;">Random</td>
-<td style="text-align: right;">-0.0102</td>
-<td style="text-align: right;">[-0.0208, 0.0001]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0102</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0208, 0.0001]</td>
 <td style="text-align: right;">0.054</td>
 <td style="text-align: right;">0.214</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Label permutation</td>
-<td style="text-align: right;">-0.0014</td>
-<td style="text-align: right;">[-0.0117, 0.0107]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0014</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0117, 0.0107]</td>
 <td style="text-align: right;">0.728</td>
 <td style="text-align: right;">0.836</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No cross-firm links</td>
-<td style="text-align: right;">-0.0064</td>
-<td style="text-align: right;">[-0.0167, 0.0047]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0064</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0167, 0.0047]</td>
 <td style="text-align: right;">0.220</td>
 <td style="text-align: right;">0.439</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Rank-LSTM base</td>
-<td style="text-align: right;">-0.0018</td>
-<td style="text-align: right;">[-0.0196, 0.0191]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0018</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0196, 0.0191]</td>
 <td style="text-align: right;">0.836</td>
 <td style="text-align: right;">0.836</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">NASDAQ</td>
 <td style="text-align: left;">Random</td>
-<td style="text-align: right;">-0.0011</td>
-<td style="text-align: right;">[-0.0030, 0.0007]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0011</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0030, 0.0007]</td>
 <td style="text-align: right;">0.246</td>
 <td style="text-align: right;">0.246</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Label permutation</td>
-<td style="text-align: right;">-0.0010</td>
-<td style="text-align: right;">[-0.0025, 0.0004]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0010</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0025, 0.0004]</td>
 <td style="text-align: right;">0.162</td>
 <td style="text-align: right;">0.215</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No cross-firm links</td>
-<td style="text-align: right;">-0.0043</td>
-<td style="text-align: right;">[-0.0092, -0.0009]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0043</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0092, <span
+class="math inline">\(-\)</span>0.0009]</td>
 <td style="text-align: right;">0.006</td>
 <td style="text-align: right;">0.022</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Rank-LSTM base</td>
-<td style="text-align: right;">-0.0053</td>
-<td style="text-align: right;">[-0.0130, 0.0020]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0053</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0130, 0.0020]</td>
 <td style="text-align: right;">0.145</td>
 <td style="text-align: right;">0.215</td>
 </tr>
@@ -3717,21 +3930,25 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <tr class="odd">
 <td style="text-align: left;">Random</td>
 <td style="text-align: right;">0.0005</td>
-<td style="text-align: right;">[-0.0012, 0.0021]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0012, 0.0021]</td>
 <td style="text-align: right;">0.565</td>
 <td style="text-align: right;">0.919</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Label permutation</td>
 <td style="text-align: right;">0.0001</td>
-<td style="text-align: right;">[-0.0018, 0.0017]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0018, 0.0017]</td>
 <td style="text-align: right;">0.919</td>
 <td style="text-align: right;">0.919</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">No cross-firm links</td>
-<td style="text-align: right;">-0.0001</td>
-<td style="text-align: right;">[-0.0030, 0.0028]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0001</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0030, 0.0028]</td>
 <td style="text-align: right;">0.907</td>
 <td style="text-align: right;">0.919</td>
 </tr>
@@ -3775,22 +3992,28 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Random</td>
-<td style="text-align: right;">-0.0001</td>
-<td style="text-align: right;">[-0.0024, 0.0019]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0001</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0024, 0.0019]</td>
 <td style="text-align: right;">0.942</td>
 <td style="text-align: right;">0.942</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Label permutation</td>
-<td style="text-align: right;">-0.0004</td>
-<td style="text-align: right;">[-0.0042, 0.0027]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0004</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0042, 0.0027]</td>
 <td style="text-align: right;">0.874</td>
 <td style="text-align: right;">0.942</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">No cross-firm links</td>
-<td style="text-align: right;">-0.0007</td>
-<td style="text-align: right;">[-0.0037, 0.0022]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0007</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0037, 0.0022]</td>
 <td style="text-align: right;">0.648</td>
 <td style="text-align: right;">0.942</td>
 </tr>
@@ -3853,7 +4076,8 @@ class="math inline">\(-\)</span>random</th>
 <td style="text-align: right;">0.079</td>
 <td style="text-align: right;">0.057</td>
 <td style="text-align: right;">+0.043</td>
-<td style="text-align: right;">-0.004</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.004</td>
 <td style="text-align: right;">0.0063</td>
 <td style="text-align: center;">no</td>
 </tr>
@@ -3905,7 +4129,8 @@ class="math inline">\(-\)</span>random</th>
 <td style="text-align: right;">–</td>
 <td style="text-align: right;">–</td>
 <td style="text-align: right;">+0.003</td>
-<td style="text-align: right;">-0.015</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.015</td>
 <td style="text-align: right;">0.0031</td>
 <td style="text-align: center;">no</td>
 </tr>
@@ -3918,7 +4143,8 @@ class="math inline">\(-\)</span>random</th>
 <td style="text-align: right;">–</td>
 <td style="text-align: right;">–</td>
 <td style="text-align: right;">+0.027</td>
-<td style="text-align: right;">-0.015</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.015</td>
 <td style="text-align: right;">0.0226</td>
 <td style="text-align: center;">yes</td>
 </tr>
@@ -3967,35 +4193,41 @@ class="math inline">\(\Delta\)</span> rank IC</th>
 <td style="text-align: left;">connected</td>
 <td style="text-align: right;">133</td>
 <td style="text-align: right;">0.0009</td>
-<td style="text-align: right;">[-0.0068, 0.0083]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0068, 0.0083]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Random</td>
 <td style="text-align: left;">isolated</td>
 <td style="text-align: right;">893</td>
-<td style="text-align: right;">-0.0006</td>
-<td style="text-align: right;">[-0.0031, 0.0014]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0006</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0031, 0.0014]</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Degree-preserving</td>
 <td style="text-align: left;">connected</td>
 <td style="text-align: right;">133</td>
 <td style="text-align: right;">0.0007</td>
-<td style="text-align: right;">[-0.0020, 0.0030]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0020, 0.0030]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Degree-preserving</td>
 <td style="text-align: left;">isolated</td>
 <td style="text-align: right;">893</td>
 <td style="text-align: right;">0.0001</td>
-<td style="text-align: right;">[-0.0014, 0.0017]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0014, 0.0017]</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Correlation-matched</td>
 <td style="text-align: left;">connected</td>
 <td style="text-align: right;">133</td>
 <td style="text-align: right;">0.0017</td>
-<td style="text-align: right;">[-0.0054, 0.0087]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0054, 0.0087]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Correlation-matched</td>
@@ -4009,35 +4241,44 @@ class="math inline">\(\Delta\)</span> rank IC</th>
 <td style="text-align: left;">connected</td>
 <td style="text-align: right;">133</td>
 <td style="text-align: right;">0.0006</td>
-<td style="text-align: right;">[-0.0075, 0.0087]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0075, 0.0087]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">No cross-firm links</td>
 <td style="text-align: left;">isolated</td>
 <td style="text-align: right;">893</td>
-<td style="text-align: right;">-0.0004</td>
-<td style="text-align: right;">[-0.0041, 0.0033]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0004</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0041, 0.0033]</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Random among linked firms</td>
 <td style="text-align: left;">all firms</td>
 <td style="text-align: right;">1026</td>
-<td style="text-align: right;">-0.0006</td>
-<td style="text-align: right;">[-0.0014, 0.0001]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0006</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0014, 0.0001]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Random among linked firms</td>
 <td style="text-align: left;">connected</td>
 <td style="text-align: right;">133</td>
-<td style="text-align: right;">-0.0018</td>
-<td style="text-align: right;">[-0.0068, 0.0030]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0018</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0068, 0.0030]</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Random among linked firms</td>
 <td style="text-align: left;">isolated</td>
 <td style="text-align: right;">893</td>
-<td style="text-align: right;">-0.0004</td>
-<td style="text-align: right;">[-0.0008, 0.0000]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0004</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0008, 0.0000]</td>
 </tr>
 </tbody>
 </table></div>
@@ -4085,7 +4326,8 @@ two-way bootstrap (ten seeds, 5,000 resamples).</caption>
 <tr class="odd">
 <td style="text-align: left;">CSI100, 2017 to 2020</td>
 <td style="text-align: right;">0.0092</td>
-<td style="text-align: right;">-0.0001</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0001</td>
 <td style="text-align: right;">102%</td>
 <td style="text-align: right;">83%</td>
 <td style="text-align: right;">871</td>
@@ -4142,8 +4384,10 @@ links - LSTM</td>
 <tr class="odd">
 <td style="text-align: left;">HIST without hidden module: real - random
 concepts</td>
-<td style="text-align: right;">-0.0002</td>
-<td style="text-align: right;">[-0.0009, 0.0005]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0002</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0009, 0.0005]</td>
 <td style="text-align: right;">0.640</td>
 </tr>
 <tr class="even">
@@ -4157,7 +4401,8 @@ concept links</td>
 <td style="text-align: left;">HIST (full) - HIST without hidden module,
 real concepts</td>
 <td style="text-align: right;">0.0022</td>
-<td style="text-align: right;">[-0.0003, 0.0051]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0003, 0.0051]</td>
 <td style="text-align: right;">0.084</td>
 </tr>
 </tbody>
@@ -4217,14 +4462,17 @@ class="math inline">\(\Delta\)</span> rank IC</th>
 <td style="text-align: left;">real minus random concepts</td>
 <td style="text-align: right;">0.0603</td>
 <td style="text-align: right;">0.0005</td>
-<td style="text-align: right;">[-0.0008, 0.0018]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0008, 0.0018]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">HIST</td>
 <td style="text-align: left;">real minus random concepts</td>
 <td style="text-align: right;">0.0596</td>
-<td style="text-align: right;">-0.0006</td>
-<td style="text-align: right;">[-0.0029, 0.0022]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0006</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0029, 0.0022]</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Minimal graph model</td>
@@ -4236,9 +4484,105 @@ class="math inline">\(\Delta\)</span> rank IC</th>
 </tbody>
 </table></div>
 </div>
+<h4
+id="member-routing-and-the-minimal-graph-model-without-a-planted-signal">Member
+routing and the minimal graph model without a planted signal</h4>
+<p>Table <a href="#tab:unplanted" data-reference-type="ref"
+data-reference="tab:unplanted">24</a> repeats the member-routing HIST
+and the minimal graph model on the original CSI300 targets, with the
+same pipeline, seeds and LSTM initialisation; the LSTM base reproduces
+the main grid exactly in every seed. Both models learn the planted
+signal along the concepts (Table <a href="#tab:memroute"
+data-reference-type="ref" data-reference="tab:memroute">23</a>); on the
+original targets neither forecasts better with the real concepts than
+with random ones, and both gain over the LSTM by the same amount with
+either. The 90% bound is the equivalence margin <span
+class="math inline">\(\delta_{\min}\)</span> of the main text.</p>
+<div id="tab:unplanted">
+<div class="table-wrap"><table>
+<caption>Member-routing HIST and the minimal graph model on the
+unplanted CSI300 data: rank IC differences, ten seeds, two-way bootstrap
+(871 test days). Rank IC: the first condition of each comparison. The
+last row repeats the main grid’s HIST comparison.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">Comparison</th>
+<th style="text-align: right;">Rank IC</th>
+<th style="text-align: right;"><span
+class="math inline">\(\Delta\)</span> rank IC</th>
+<th style="text-align: right;">95% CI</th>
+<th style="text-align: right;">90% bound</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Member routing</td>
+<td style="text-align: left;">real minus random concepts</td>
+<td style="text-align: right;">0.0625</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0010</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0035, 0.0015]</td>
+<td style="text-align: right;">0.0030</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Member routing</td>
+<td style="text-align: left;">real concepts minus LSTM</td>
+<td style="text-align: right;">0.0625</td>
+<td style="text-align: right;">0.0080</td>
+<td style="text-align: right;">[0.0035, 0.0126]</td>
+<td style="text-align: right;">0.0118</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Member routing</td>
+<td style="text-align: left;">random concepts minus LSTM</td>
+<td style="text-align: right;">0.0635</td>
+<td style="text-align: right;">0.0090</td>
+<td style="text-align: right;">[0.0049, 0.0129]</td>
+<td style="text-align: right;">0.0123</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Minimal graph model</td>
+<td style="text-align: left;">real minus random concepts</td>
+<td style="text-align: right;">0.0592</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0001</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0021, 0.0017]</td>
+<td style="text-align: right;">0.0018</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Minimal graph model</td>
+<td style="text-align: left;">real concepts minus LSTM</td>
+<td style="text-align: right;">0.0592</td>
+<td style="text-align: right;">0.0047</td>
+<td style="text-align: right;">[0.0014, 0.0080]</td>
+<td style="text-align: right;">0.0074</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Minimal graph model</td>
+<td style="text-align: left;">random concepts minus LSTM</td>
+<td style="text-align: right;">0.0593</td>
+<td style="text-align: right;">0.0048</td>
+<td style="text-align: right;">[0.0018, 0.0080]</td>
+<td style="text-align: right;">0.0075</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HIST</td>
+<td style="text-align: left;">real minus random concepts</td>
+<td style="text-align: right;">0.0661</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0022, 0.0025]</td>
+<td style="text-align: right;">0.0020</td>
+</tr>
+</tbody>
+</table></div>
+</div>
 <h4 id="rsr-on-its-published-metrics">RSR on its published metrics</h4>
 <p>Table <a href="#tab:pubmetrics" data-reference-type="ref"
-data-reference="tab:pubmetrics">24</a> repeats the primary paired test
+data-reference="tab:pubmetrics">25</a> repeats the primary paired test
 on the metrics reported by <span class="citation"
 data-cites="feng2019temporal">Feng et al. (<a
 href="#ref-feng2019temporal" role="doc-biblioref">2019</a>)</span>: the
@@ -4265,73 +4609,97 @@ bootstrap intervals.</caption>
 <tr class="odd">
 <td style="text-align: left;">NYSE (RSR)</td>
 <td style="text-align: left;">Top-1 return</td>
-<td style="text-align: right;">-0.0019</td>
-<td style="text-align: right;">[-0.0048, 0.0006]</td>
-<td style="text-align: right;">-0.0005</td>
-<td style="text-align: right;">[-0.0035, 0.0026]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0019</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0048, 0.0006]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0005</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0035, 0.0026]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Top-5 return</td>
-<td style="text-align: right;">-0.0007</td>
-<td style="text-align: right;">[-0.0018, 0.0004]</td>
-<td style="text-align: right;">-0.0009</td>
-<td style="text-align: right;">[-0.0021, 0.0004]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0007</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0018, 0.0004]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0009</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0021, 0.0004]</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Top-10 return</td>
-<td style="text-align: right;">-0.0002</td>
-<td style="text-align: right;">[-0.0009, 0.0005]</td>
-<td style="text-align: right;">-0.0004</td>
-<td style="text-align: right;">[-0.0011, 0.0004]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0002</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0009, 0.0005]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0004</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0011, 0.0004]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">MRR</td>
-<td style="text-align: right;">-0.0026</td>
-<td style="text-align: right;">[-0.0107, 0.0056]</td>
-<td style="text-align: right;">-0.0022</td>
-<td style="text-align: right;">[-0.0120, 0.0077]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0026</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0107, 0.0056]</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0022</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0120, 0.0077]</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">NASDAQ (RSR)</td>
 <td style="text-align: left;">Top-1 return</td>
 <td style="text-align: right;">0.0002</td>
-<td style="text-align: right;">[-0.0029, 0.0034]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0029, 0.0034]</td>
 <td style="text-align: right;">0.0002</td>
-<td style="text-align: right;">[-0.0020, 0.0025]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0020, 0.0025]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Top-5 return</td>
 <td style="text-align: right;">0.0008</td>
-<td style="text-align: right;">[-0.0004, 0.0021]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0004, 0.0021]</td>
 <td style="text-align: right;">0.0006</td>
-<td style="text-align: right;">[-0.0006, 0.0019]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0006, 0.0019]</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Top-10 return</td>
 <td style="text-align: right;">0.0003</td>
-<td style="text-align: right;">[-0.0004, 0.0011]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0004, 0.0011]</td>
 <td style="text-align: right;">0.0005</td>
-<td style="text-align: right;">[-0.0001, 0.0013]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0001, 0.0013]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">MRR</td>
 <td style="text-align: right;">0.0035</td>
-<td style="text-align: right;">[-0.0063, 0.0143]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0063, 0.0143]</td>
 <td style="text-align: right;">0.0002</td>
-<td style="text-align: right;">[-0.0068, 0.0074]</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0068, 0.0074]</td>
 </tr>
 </tbody>
 </table></div>
 </div>
 <h2 id="forecast-comparison-tests">Forecast-comparison tests</h2>
 <p>Table <a href="#tab:dm" data-reference-type="ref"
-data-reference="tab:dm">26</a> reports Diebold-Mariano tests with
+data-reference="tab:dm">27</a> reports Diebold-Mariano tests with
 Newey-West variance and the Harvey-Leybourne-Newbold correction,
 Giacomini-White conditional tests with the lagged loss differential as
 instrument, and membership of the 90% model confidence set. Both use the
@@ -4356,7 +4724,7 @@ difference between the real graph and any structure-matched placebo in
 any cell.</p>
 <h4 id="forecast-encompassing">Forecast encompassing</h4>
 <p>Table <a href="#tab:encompass" data-reference-type="ref"
-data-reference="tab:encompass">25</a> asks whether the real-graph
+data-reference="tab:encompass">26</a> asks whether the real-graph
 forecast holds information that the placebo forecast lacks. For each
 cell with saved forecasts (RSR and RT-GCN) the forecasts are averaged
 over seeds; on every test day the realised returns are regressed across
@@ -4405,8 +4773,10 @@ class="math inline">\(t\)</span></th>
 <tr class="odd">
 <td style="text-align: left;">NYSE (RSR), random</td>
 <td style="text-align: right;">0.81</td>
-<td style="text-align: right;">-0.000</td>
-<td style="text-align: right;">-0.01</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.000</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.01</td>
 <td style="text-align: right;">0.991</td>
 <td style="text-align: right;">0.006</td>
 <td style="text-align: right;">0.83</td>
@@ -4426,8 +4796,10 @@ class="math inline">\(t\)</span></th>
 <td style="text-align: right;">0.052</td>
 <td style="text-align: right;">1.67</td>
 <td style="text-align: right;">0.096</td>
-<td style="text-align: right;">-0.013</td>
-<td style="text-align: right;">-0.38</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.013</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.38</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">NYSE (RSR), label permutation</td>
@@ -4435,8 +4807,10 @@ class="math inline">\(t\)</span></th>
 <td style="text-align: right;">0.032</td>
 <td style="text-align: right;">3.06</td>
 <td style="text-align: right;">0.003</td>
-<td style="text-align: right;">-0.032</td>
-<td style="text-align: right;">-3.29</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.032</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>3.29</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">NASDAQ (RSR), label permutation</td>
@@ -4455,8 +4829,10 @@ class="math inline">\(\rho=0.10\)</span></td>
 <td style="text-align: right;">10.14</td>
 <td style="text-align: right;"><span
 class="math inline">\(&lt;\)</span>0.001</td>
-<td style="text-align: right;">-0.055</td>
-<td style="text-align: right;">-7.04</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.055</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>7.04</td>
 </tr>
 </tbody>
 </table></div>
@@ -4480,7 +4856,7 @@ graph.</p>
 <h4 id="single-models">Single models</h4>
 <p>The ensemble comparison is not the one a practitioner deploys. Per
 seed (Table <a href="#tab:dmseed" data-reference-type="ref"
-data-reference="tab:dmseed">28</a>), the real graph is more accurate
+data-reference="tab:dmseed">29</a>), the real graph is more accurate
 than a random or degree-preserving placebo in at most 3 of 20 seeds
 (RSR) or 2 of 10 (HIST, RT-GCN) and less accurate in up to 5 of 20, with
 no consistent direction; against the NASDAQ correlation-matched placebo
@@ -4503,10 +4879,10 @@ squared error than the real graph. The model confidence set never
 singles out the real graph. On NASDAQ it keeps the real graph together
 with the random and degree-preserving placebos, the graph without
 cross-firm links and the no-graph base model. In the other three cells
-it excludes the real graph: on NYSE the no-graph base model has the
-highest rank IC, on CSI300 the correlation-matched placebo is the only
-member, and for RT-GCN the set keeps the degree-preserving and
-uniform-mixing placebos.</p>
+it excludes the real graph and the random placebo alike: on NYSE the
+no-graph base model has the highest rank IC, on CSI300 the
+correlation-matched placebo is the only member, and for RT-GCN the set
+keeps the degree-preserving and uniform-mixing placebos.</p>
 <div id="tab:dm">
 <div class="table-wrap"><table>
 <caption>Diebold-Mariano statistics (positive: the real graph has higher
@@ -4597,7 +4973,8 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <td style="text-align: right;">0.438</td>
 <td style="text-align: right;">2.30</td>
 <td style="text-align: right;">0.474</td>
-<td style="text-align: right;">-0.44</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.44</td>
 <td style="text-align: right;">0.660</td>
 <td style="text-align: center;">yes (0.10)</td>
 </tr>
@@ -4650,7 +5027,8 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Degree-preserving</td>
-<td style="text-align: right;">-0.37</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.37</td>
 <td style="text-align: right;">0.760</td>
 <td style="text-align: right;">0.40</td>
 <td style="text-align: right;">0.956</td>
@@ -4661,7 +5039,8 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Correlation-matched</td>
-<td style="text-align: right;">-2.89</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>2.89</td>
 <td style="text-align: right;">0.013</td>
 <td style="text-align: right;">7.86</td>
 <td style="text-align: right;">0.059</td>
@@ -4672,12 +5051,14 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Uniform mixing</td>
-<td style="text-align: right;">-3.86</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>3.86</td>
 <td style="text-align: right;"><span
 class="math inline">\(&lt;\)</span>0.001</td>
 <td style="text-align: right;">13.22</td>
 <td style="text-align: right;">0.008</td>
-<td style="text-align: right;">-8.21</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>8.21</td>
 <td style="text-align: right;"><span
 class="math inline">\(&lt;\)</span>0.001</td>
 <td style="text-align: center;">no (0.00)</td>
@@ -4701,7 +5082,8 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <td style="text-align: right;">0.738</td>
 <td style="text-align: right;">4.09</td>
 <td style="text-align: right;">0.259</td>
-<td style="text-align: right;">-2.87</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>2.87</td>
 <td style="text-align: right;">0.009</td>
 <td style="text-align: center;">yes (1.00)</td>
 </tr>
@@ -4719,7 +5101,8 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Random</td>
-<td style="text-align: right;">-0.02</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.02</td>
 <td style="text-align: right;">0.981</td>
 <td style="text-align: right;">2.94</td>
 <td style="text-align: right;">0.288</td>
@@ -4730,7 +5113,8 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Degree-preserving</td>
-<td style="text-align: right;">-0.79</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.79</td>
 <td style="text-align: right;">0.534</td>
 <td style="text-align: right;">0.70</td>
 <td style="text-align: right;">0.706</td>
@@ -4752,7 +5136,8 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No cross-firm links</td>
-<td style="text-align: right;">-1.76</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>1.76</td>
 <td style="text-align: right;">0.131</td>
 <td style="text-align: right;">3.87</td>
 <td style="text-align: right;">0.241</td>
@@ -4763,7 +5148,8 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No-graph base model</td>
-<td style="text-align: right;">-4.74</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>4.74</td>
 <td style="text-align: right;"><span
 class="math inline">\(&lt;\)</span>0.001</td>
 <td style="text-align: right;">21.88</td>
@@ -4787,7 +5173,8 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Random</td>
-<td style="text-align: right;">-0.82</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.82</td>
 <td style="text-align: right;">0.490</td>
 <td style="text-align: right;">1.37</td>
 <td style="text-align: right;">0.503</td>
@@ -4811,7 +5198,8 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Correlation-matched</td>
-<td style="text-align: right;">-1.57</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>1.57</td>
 <td style="text-align: right;">0.297</td>
 <td style="text-align: right;">2.52</td>
 <td style="text-align: right;">0.503</td>
@@ -4823,7 +5211,8 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Uniform mixing</td>
-<td style="text-align: right;">-0.69</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.69</td>
 <td style="text-align: right;">0.490</td>
 <td style="text-align: right;">2.17</td>
 <td style="text-align: right;">0.503</td>
@@ -4835,7 +5224,8 @@ class="math inline">\(&lt;\)</span>0.001</td>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No cross-firm links</td>
-<td style="text-align: right;">-1.20</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>1.20</td>
 <td style="text-align: right;">0.388</td>
 <td style="text-align: right;">1.73</td>
 <td style="text-align: right;">0.503</td>
@@ -4849,7 +5239,7 @@ class="math inline">\(&lt;\)</span>0.001</td>
 </div>
 <h2 id="economic-value">Economic value</h2>
 <p>Table <a href="#tab:port" data-reference-type="ref"
-data-reference="tab:port">27</a> reports daily-rebalanced equal-weight
+data-reference="tab:port">28</a> reports daily-rebalanced equal-weight
 long portfolios of the top-ranked stocks, with equal capital across the
 seed portfolios, net of 5 basis points per side for RSR and RT-GCN
 (turnover computed from the saved predictions) and gross for HIST, whose
@@ -5181,7 +5571,7 @@ class="math inline">\(q_{\mathrm{BH}}\)</span></th>
 <h4 id="per-seed-forecast-comparisons">Per-seed forecast
 comparisons</h4>
 <p>Table <a href="#tab:dmseed" data-reference-type="ref"
-data-reference="tab:dmseed">28</a> reports the Diebold-Mariano test run
+data-reference="tab:dmseed">29</a> reports the Diebold-Mariano test run
 separately for every seed.</p>
 <div id="tab:dmseed">
 <div class="table-wrap"><table>
@@ -5223,7 +5613,8 @@ significantly more accurate at the 5% level.</caption>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Uniform mixing</td>
-<td style="text-align: right;">-0.01</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.01</td>
 <td style="text-align: right;">0 of 20</td>
 <td style="text-align: right;">3 of 20</td>
 </tr>
@@ -5244,28 +5635,32 @@ significantly more accurate at the 5% level.</caption>
 <tr class="odd">
 <td style="text-align: left;">NASDAQ (RSR)</td>
 <td style="text-align: left;">Random</td>
-<td style="text-align: right;">-0.01</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.01</td>
 <td style="text-align: right;">3 of 20</td>
 <td style="text-align: right;">3 of 20</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Degree-preserving</td>
-<td style="text-align: right;">-0.76</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.76</td>
 <td style="text-align: right;">1 of 20</td>
 <td style="text-align: right;">2 of 20</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Correlation-matched</td>
-<td style="text-align: right;">-1.99</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>1.99</td>
 <td style="text-align: right;">10 of 20</td>
 <td style="text-align: right;">0 of 20</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Uniform mixing</td>
-<td style="text-align: right;">-3.19</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>3.19</td>
 <td style="text-align: right;">17 of 20</td>
 <td style="text-align: right;">0 of 20</td>
 </tr>
@@ -5293,7 +5688,8 @@ significantly more accurate at the 5% level.</caption>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Degree-preserving</td>
-<td style="text-align: right;">-0.65</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.65</td>
 <td style="text-align: right;">1 of 10</td>
 <td style="text-align: right;">0 of 10</td>
 </tr>
@@ -5307,21 +5703,24 @@ significantly more accurate at the 5% level.</caption>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No cross-firm links</td>
-<td style="text-align: right;">-1.33</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>1.33</td>
 <td style="text-align: right;">3 of 10</td>
 <td style="text-align: right;">0 of 10</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No-graph base model</td>
-<td style="text-align: right;">-3.59</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>3.59</td>
 <td style="text-align: right;">10 of 10</td>
 <td style="text-align: right;">0 of 10</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">NASDAQ (RT-GCN)</td>
 <td style="text-align: left;">Random</td>
-<td style="text-align: right;">-0.15</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.15</td>
 <td style="text-align: right;">1 of 10</td>
 <td style="text-align: right;">0 of 10</td>
 </tr>
@@ -5335,21 +5734,24 @@ significantly more accurate at the 5% level.</caption>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Correlation-matched</td>
-<td style="text-align: right;">-1.38</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>1.38</td>
 <td style="text-align: right;">2 of 10</td>
 <td style="text-align: right;">2 of 10</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Uniform mixing</td>
-<td style="text-align: right;">-0.65</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.65</td>
 <td style="text-align: right;">1 of 10</td>
 <td style="text-align: right;">1 of 10</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">No cross-firm links</td>
-<td style="text-align: right;">-0.73</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.73</td>
 <td style="text-align: right;">0 of 10</td>
 <td style="text-align: right;">1 of 10</td>
 </tr>
