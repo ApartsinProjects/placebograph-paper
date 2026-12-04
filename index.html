@@ -48,7 +48,7 @@ Alexander Apartsin (Holon Institute of Technology, Holon, Israel)
 Yehudit Aperstein (Afeka Tel Aviv Academic College of Engineering, Tel Aviv, Israel)
 
 Abstract:
-Graph-based stock forecasters report gains from links between firms, such as shared industries or business concepts, yet comparisons with sequence-only baselines cannot separate the value of the specific links from the architecture that processes them. We propose a placebo-graph test for this attribution. The forecaster is retrained with placebo graphs that keep the real graph&#x27;s number of links but scramble which firms are linked, or keep its whole topology and shuffle the firms. The paired difference in daily rank correlation is estimated over training seeds and test days. We apply the test to three published models: RSR on NYSE and NASDAQ, HIST on CSI300 and RT-GCN on NASDAQ. The real graph forecasts no better than a random graph in any of these four cells, and no better than the same model without graph links; in one cell the model has too little skill to judge. HIST, the one model that gains over its sequence-only base (0.012 in daily rank correlation), keeps at least three quarters of that gain with a random graph, on two test windows and two stock universes: its gain comes from training budget, pooling over stocks and its learned modules, not from the specific links. In a planted-signal experiment, one model converts a strong neighbour signal into a detectable gain, so its result bounds the value of its graphs, while two others do not learn it at any strength, although a minimal graph model learns it in their own pipelines, so their results describe the models; for HIST the cause is a routing step that ignores which stocks are linked, and with it fixed the real concepts still forecast no better than random ones. A model-free diagnostic, the incremental predictive information in neighbours&#x27; returns, is negligible for the five US benchmark graphs, although their linked firms move together, and rises when a signal is planted.
+Graph-based stock forecasters report gains from links between firms, such as shared industries or business concepts, yet comparisons with sequence-only baselines cannot separate the value of the specific links from the architecture that processes them. We propose a placebo-graph test for this attribution. The forecaster is retrained with placebo graphs that keep the real graph&#x27;s number of links but scramble which firms are linked, or keep its whole topology and shuffle the firms. The paired difference in daily rank correlation is estimated over training seeds and test days. We apply the test to three published models: RSR on NYSE and NASDAQ, HIST on CSI300 and RT-GCN on NASDAQ. The real graph forecasts no better than a random graph in any of these four cells, and no better than the same model without graph links; in one cell the model has too little skill to judge. HIST, the one model that gains over its sequence-only base (0.012 in daily rank correlation), keeps at least three quarters of that gain with a random graph, on two test windows and two stock universes: its gain comes from training budget, pooling over stocks and its learned modules, and at most 17% of it from the specific links. In a planted-signal experiment, one model converts a strong neighbour signal into a detectable gain, so its result bounds the value of its graphs, while two others do not learn it at any strength, although a minimal graph model learns it in their own pipelines, so their results describe the models; for HIST the cause is a routing step that ignores which stocks are linked, and with it fixed the real concepts still forecast no better than random ones. A model-free diagnostic, the incremental predictive information in neighbours&#x27; returns, is negligible for the five US benchmark graphs, although their linked firms move together, and rises when a signal is planted.
 
 Comments:
 27 pages, 2 figures, 29 tables
@@ -80,17 +80,17 @@ has too little skill to judge. HIST, the one model that gains over its
 sequence-only base (0.012 in daily rank correlation), keeps at least
 three quarters of that gain with a random graph, on two test windows and
 two stock universes: its gain comes from training budget, pooling over
-stocks and its learned modules, not from the specific links. In a
-planted-signal experiment, one model converts a strong neighbour signal
-into a detectable gain, so its result bounds the value of its graphs,
-while two others do not learn it at any strength, although a minimal
-graph model learns it in their own pipelines, so their results describe
-the models; for HIST the cause is a routing step that ignores which
-stocks are linked, and with it fixed the real concepts still forecast no
-better than random ones. A model-free diagnostic, the incremental
-predictive information in neighbours’ returns, is negligible for the
-five US benchmark graphs, although their linked firms move together, and
-rises when a signal is planted.</p>
+stocks and its learned modules, and at most 17% of it from the specific
+links. In a planted-signal experiment, one model converts a strong
+neighbour signal into a detectable gain, so its result bounds the value
+of its graphs, while two others do not learn it at any strength,
+although a minimal graph model learns it in their own pipelines, so
+their results describe the models; for HIST the cause is a routing step
+that ignores which stocks are linked, and with it fixed the real
+concepts still forecast no better than random ones. A model-free
+diagnostic, the incremental predictive information in neighbours’
+returns, is negligible for the five US benchmark graphs, although their
+linked firms move together, and rises when a signal is planted.</p>
 
 <p class="keywords"><b>Keywords:</b> forecast evaluation; placebo test; graph neural networks; stock return prediction; equivalence testing; reproducibility</p></div>
 <h1 id="sec:intro">Introduction</h1>
@@ -179,14 +179,15 @@ daily rank correlation, the rank IC), and a random concept graph retains
 at least three quarters of that gain, on its published test period, on
 an earlier one and on a second stock universe: the gain comes from
 HIST’s training budget, its pooling over any grouping of stocks and its
-learned modules, not from the predefined concepts. A version of HIST
-that reads only each stock’s own concepts, and that learns a planted
-signal along them, also forecasts no better with the real concepts than
-with random ones. For RSR on NYSE the reproduced model has almost no
-skill (rank IC 0.004), so equivalence cannot be established there, and
-the industry graph does not improve on the model without cross-firm
-links. In that cell a placebo that shuffles firm labels within the
-graph’s topology forecasts worse than the real graph (by 0.009, <span
+learned modules, and at most 17% of it can come from the predefined
+concepts (one-sided 95% bound). A version of HIST that reads only each
+stock’s own concepts, and that learns a planted signal along them, also
+forecasts no better with the real concepts than with random ones. For
+RSR on NYSE the reproduced model has almost no skill (rank IC 0.004), so
+equivalence cannot be established there, and the industry graph does not
+improve on the model without cross-firm links. In that cell a placebo
+that shuffles firm labels within the graph’s topology forecasts worse
+than the real graph (by 0.009, <span
 class="math inline">\(q=0.011\)</span>), an effect that weakens under a
 stricter training split and does not recur on a second test year
 (Section <a href="#sec:results" data-reference-type="ref"
@@ -724,16 +725,20 @@ keep the epoch with the lowest validation loss in every condition.
 RT-GCN always adds self-loops, so its uniform-mixing placebo is a
 complete graph with a single relation type.</p>
 <h4 id="reproduction">Reproduction</h4>
-<p>Our real-graph runs reproduce the published results (Supplement,
-Table <a href="#tab:repro" data-reference-type="ref"
+<p>Our real-graph runs reproduce the published accuracy levels
+(Supplement, Table <a href="#tab:repro" data-reference-type="ref"
 data-reference="tab:repro">6</a>). HIST and its LSTM base match Qlib’s
 20-seed benchmark to within 0.002 in IC. RSR matches the published
 squared errors within 0.7% and the published top-1 return within one
 seed standard deviation, and the port is verified numerically against
-the authors’ TensorFlow code. RT-GCN has no published cross-seed result;
-our runs reach a rank IC of 0.037 over ten seeds, above the 0.028 of the
-authors’ released checkpoint, so that cell is an audit of the released
-code and data.</p>
+the authors’ TensorFlow code; RSR’s published advantage over its
+Rank-LSTM base does not reproduce in rank IC (real graph minus the base:
+<span class="math inline">\(-0.011\)</span> on NYSE and <span
+class="math inline">\(-0.004\)</span> on NASDAQ), and the placebo
+comparisons, which are all within RSR, do not depend on it. RT-GCN has
+no published cross-seed result; our runs reach a rank IC of 0.037 over
+ten seeds, above the 0.028 of the authors’ released checkpoint, so that
+cell is an audit of the released code and data.</p>
 <h1 id="sec:results">Results</h1>
 <h2 id="the-real-graph-matches-its-placebos">The real graph matches its
 placebos</h2>
@@ -748,8 +753,9 @@ class="math inline">\(p\)</span>-values. The real graph does not
 forecast significantly better than the random placebo in any of the 4
 model-market cells, nor than the label-permutation placebo in 3 of 4; of
 the 12 comparisons with the random, degree-preserving and
-correlation-matched placebos, none is significant after the
-Benjamini-Hochberg correction.</p>
+correlation-matched placebos (the last two share up to 77% and 68% of
+the real links), none is significant after the Benjamini-Hochberg
+correction.</p>
 <div id="tab:summary">
 <div class="table-wrap"><table>
 <caption>The four model-market cells at a glance: real graph minus each
@@ -843,8 +849,8 @@ model.</figcaption>
 </figure>
 <h4 id="where-the-gains-come-from">Where the gains come from</h4>
 <p>Where a model gains over a simpler baseline, the gain comes from its
-architecture and training, not from its graph. In no cell does the real
-graph beat the same model without cross-firm links: with nothing to
+architecture and training. In no cell does the real graph beat the same
+model without cross-firm links after correction: with nothing to
 connect, the graph machinery forecasts as well, within the test’s
 resolution. On NASDAQ the Wikidata graph beats uniform mixing by 0.025
 in rank IC (<span class="math inline">\(q=0.006\)</span>), while random,
@@ -856,9 +862,11 @@ beats its LSTM base by 0.012 in rank IC (<span
 class="math inline">\(q&lt;0.001\)</span>), and every concept placebo
 ties the real concepts; even the graph without concept links keeps about
 80% of the gain. HIST’s improvement over the LSTM comes from its
-additional modules and their training, not from the predefined concepts,
-in line with the gains of global models that pool estimation across
-series whether or not the series are related <span class="citation"
+additional modules and their training, and at most a small share of it
+from the predefined concepts (Section <a href="#sec:equivalence"
+data-reference-type="ref" data-reference="sec:equivalence">5.5</a>), in
+line with the gains of global models that pool estimation across series
+whether or not the series are related <span class="citation"
 data-cites="monteromanso2021principles semenoglou2021investigating">(<a
 href="#ref-monteromanso2021principles"
 role="doc-biblioref">Montero-Manso and Hyndman 2021</a>; <a
@@ -992,11 +1000,7 @@ class="math inline">\(\rho=0.10\)</span>) with the planted term, against
 class="math inline">\(\rho=0.05\)</span> its advantage over the random
 placebo (0.0063) equals the minimum detectable effect of the unplanted
 design (0.0064); at <span class="math inline">\(\rho=0.10\)</span>
-(0.029) it is more than four times larger. A relational signal is
-therefore resolved once the trained model converts it into a rank-IC
-gain above the minimum detectable effect, 0.0064 on NYSE and 0.0035 on
-NASDAQ; at <span class="math inline">\(\rho=0.05\)</span> RSR’s gain
-sits at this threshold and is not detected.</p>
+(0.029) it is more than four times larger.</p>
 <h4 id="a-lead-lag-signal">A lead-lag signal</h4>
 <p>The embedding source is the most favourable case, so we repeat the
 control with the return-based signal (Table <a href="#tab:plantmodels"
@@ -1103,10 +1107,14 @@ minus random is <span class="math inline">\(-0.0010\)</span> (95% CI
 [<span class="math inline">\(-\)</span>0.0035, 0.0015], ten seeds; 90%
 bound 0.0030, 5% of its rank IC of 0.063), and for the minimal graph
 model it is <span class="math inline">\(-0.0001\)</span> ([<span
-class="math inline">\(-\)</span>0.0021, 0.0017]). Both gain over the
-LSTM base by the same amount with random concepts as with real ones
-(member routing 0.009 and 0.008, minimal model 0.005 for both;
-Supplement, Table <a href="#tab:unplanted" data-reference-type="ref"
+class="math inline">\(-\)</span>0.0021, 0.0017]). With the real concepts
+the member-routing HIST forecasts slightly worse than the full HIST
+(<span class="math inline">\(-0.0035\)</span>, [<span
+class="math inline">\(-\)</span>0.0068, <span
+class="math inline">\(-\)</span>0.0004]). Both models gain over the LSTM
+base by the same amount with random concepts as with real ones (member
+routing 0.009 and 0.008, minimal model 0.005 for both; Supplement,
+Table <a href="#tab:unplanted" data-reference-type="ref"
 data-reference="tab:unplanted">24</a>). A model that does carry a
 neighbour-mean signal along the concepts thus finds none in the curated
 concepts.</p>
@@ -1116,12 +1124,13 @@ strong planted signal runs along it, placebo equivalence shows that the
 model extracts no gain above the minimum detectable effect from its
 published graphs. The signals the test detects set its resolution: on
 NYSE a lead-lag signal with an oracle rank IC of 0.10 is detected and
-one of 0.07 is not, and on NASDAQ a signal confined to the 13% of linked
-firms is not detected against the random placebo. These oracle values
-exceed the total rank IC of the strongest CSI300 benchmark models (0.05
-to 0.07), so the bound applies to relational effects of that size;
-weaker graph-borne information lies below the resolution of the
-test.</p>
+one of 0.07 is not, and on NASDAQ a lead-lag signal confined to the 13%
+of linked firms is not detected against the random placebo at <span
+class="math inline">\(\rho=0.10\)</span>, while the embedding signal of
+the same strength is (0.0056). These oracle values exceed the total rank
+IC of the strongest CSI300 benchmark models (0.05 to 0.07), so the bound
+applies to relational effects of that size; weaker graph-borne
+information lies below the resolution of the test.</p>
 <div id="tab:plantmodels">
 <div class="table-wrap"><table>
 <caption>Positive control across models: real graph minus
@@ -1446,10 +1455,11 @@ no incremental information about future returns in their neighbours’
 recent returns: across the four RSR graphs and RT-GCN’s graph <span
 class="math inline">\(L\)</span> lies between <span
 class="math inline">\(-0.0001\)</span> and 0.0008, every 95% CI lies
-within [<span class="math inline">\(-\)</span>0.004, 0.006], and the
-largest is about 60 times below the smallest planted value; and with
-neighbours’ 5- and 20-day returns added, at 5- and 20-day horizons and
-with gradient boosting in place of ridge, the real graph’s neighbour
+within [<span class="math inline">\(-\)</span>0.004, 0.006] (the NASDAQ
+Wikidata value, 0.0001, is distinguishable from zero and negligible),
+and the largest is about 60 times below the smallest planted value; and
+with neighbours’ 5- and 20-day returns added, at 5- and 20-day horizons
+and with gradient boosting in place of ridge, the real graph’s neighbour
 features beat no-graph, random-graph or label-permuted features in none
 of 36 comparisons (Supplement, Section <a href="#sec:supp_relfeat"
 data-reference-type="ref" data-reference="sec:supp_relfeat">9.7</a>).
@@ -1489,7 +1499,7 @@ placebo alone (CSI300), and the degree-preserving placebo and uniform
 mixing (RT-GCN). The forecast-comparison tests have power similar to the
 primary test; the portfolio comparisons have little, so they add no
 evidence of their own.</p>
-<h2 id="equivalence-bounds">Equivalence bounds</h2>
+<h2 id="sec:equivalence">Equivalence bounds</h2>
 <p>Failing to reject a difference is not evidence of equivalence <span
 class="citation" data-cites="lakens2017equivalence">(<a
 href="#ref-lakens2017equivalence" role="doc-biblioref">Lakens
@@ -1518,7 +1528,12 @@ comparison close to it, such as RT-GCN against its degree-preserving
 placebo (10.3%), is read from <span
 class="math inline">\(\delta_{\min}\)</span> itself. The table gives
 <span class="math inline">\(\delta_{\min}\)</span> for every comparison,
-so any other margin can be applied.</p>
+so any other margin can be applied. The margins are in forecast-accuracy
+units; the portfolio comparisons are too imprecise to translate them
+into economic terms (minimum detectable Sharpe differences of 0.6 to
+1.8; Supplement, Section <a href="#sec:supp_secondary"
+data-reference-type="ref"
+data-reference="sec:supp_secondary">9.8</a>).</p>
 <p>Against the random placebo the real graph’s advantage lies within
 <span class="math inline">\(\pm0.0027\)</span> (NASDAQ, RSR; 9% of the
 model’s rank IC), <span class="math inline">\(\pm0.0020\)</span>
@@ -1760,49 +1775,50 @@ class="math inline">\(-\)</span>0.0019, 0.0037]</td>
 </div>
 <h1 id="sec:discussion">Discussion</h1>
 <h4 id="interpretation">Interpretation</h4>
-<p>The audited models reproduce their published accuracy, and HIST’s
-gain over its sequence-only base is confirmed on two further test sets.
-What the placebo test questions is the attribution of these results to
-the specific links, an ablation the original papers did not report. The
-test applies in the same way to any relational forecaster, and a model
-whose links carry information it can use will pass it: the
-planted-signal control shows such a gain being detected. The evidence
-about the graphs themselves is strongest for RSR, which converts a
-strong planted neighbour signal into a detectable gain on both markets;
-on NASDAQ the smallest advantage the test detects is 12% of the model’s
-rank IC. HIST and RT-GCN do not learn a planted signal that a minimal
-graph model learns in their own pipelines, so for these two models the
-placebo result describes the models as trained: they make no use of
-which stocks are linked. For HIST the cause is its concept routing,
-which ignores membership; with routing restricted to each stock’s own
-concepts, HIST learns the planted signal. On NYSE the reproduced model
-has too little skill for equivalence to be established. The RT-GCN cell
-audits the released code: its published optimiser settings make even a
-minimal graph model collapse to a constant forecast, selection uses a
-validation period rather than the test loss, and no cross-seed benchmark
-was published, so this cell carries less weight than the RSR and HIST
-cells.</p>
+<p>The audited models reproduce their published accuracy levels, and
+HIST’s gain over its sequence-only base is confirmed on two further test
+sets. What the placebo test questions is the attribution of these
+results to the specific links, an ablation the original papers did not
+report. The test applies in the same way to any relational forecaster,
+and a model whose links carry usable information worth more than the
+minimum detectable effect will pass it: the planted-signal control shows
+such a gain being detected. The evidence about the graphs themselves is
+strongest for RSR, which converts a strong planted neighbour signal into
+a detectable gain on both markets; on NASDAQ the smallest advantage the
+test detects is 12% of the model’s rank IC. HIST and RT-GCN do not learn
+a planted signal that a minimal graph model learns in their own
+pipelines, so for these two models the placebo result describes the
+models as trained: they make no use of which stocks are linked. For HIST
+the cause is its concept routing, which ignores membership; with routing
+restricted to each stock’s own concepts, HIST learns the planted signal.
+On NYSE the reproduced model has too little skill for equivalence to be
+established. The RT-GCN cell audits the released code: its published
+optimiser settings make even a minimal graph model collapse to a
+constant forecast, selection uses a validation period rather than the
+test loss, and no cross-seed benchmark was published, so this cell
+carries less weight than the RSR and HIST cells.</p>
 <h4 id="what-the-results-mean-for-model-builders">What the results mean
 for model builders</h4>
-<p>Where an audited model improves on a baseline, the test shows why:
-HIST’s gain on CSI300 comes from architecture, training and pooling over
-any concept grouping. For RSR the like-for-like control is the placebo
-without cross-firm links, which keeps the authors’ pretrained
-embeddings; the Rank-LSTM base also differs in how it is trained. On
-NYSE an arbitrary membership of the same shape forecasts worse than the
-industry graph, an effect that does not recur in 2016, and the graph
-adds nothing over a graph without cross-firm links. In the other cells
-the gain does not depend on the identities of the curated links: a
-random graph with the same number of links delivers forecasts that are
-statistically indistinguishable, and for HIST, the one model with a gain
-over its base, retains at least three quarters of that gain on both test
-windows and in both stock universes. The audit measures the value of the
-supplied edges under these models and benchmarks; whether a model can
-use relational information depends on the model and on the strength of
-the signal (Section <a href="#sec:poscontrol" data-reference-type="ref"
-data-reference="sec:poscontrol">5.2</a>). Industry, Wikidata and concept
-relations are cheap to collect, so their equivalence to placebos bears
-on attribution and on where modelling effort pays off.</p>
+<p>Where an audited model improves on a baseline, the test shows why: at
+least 83% of HIST’s gain on CSI300 comes from architecture, training and
+pooling over any concept grouping. For RSR the like-for-like control is
+the placebo without cross-firm links, which keeps the authors’
+pretrained embeddings; the Rank-LSTM base also differs in how it is
+trained. On NYSE an arbitrary membership of the same shape forecasts
+worse than the industry graph, an effect that does not recur in 2016,
+and the graph adds nothing over a graph without cross-firm links. In the
+other cells the gain does not depend on the identities of the curated
+links: a random graph with the same number of links delivers forecasts
+that are statistically indistinguishable, and for HIST, the one model
+with a gain over its base, retains at least three quarters of that gain
+on both test windows and in both stock universes. The audit measures the
+value of the supplied edges under these models and benchmarks; whether a
+model can use relational information depends on the model and on the
+strength of the signal (Section <a href="#sec:poscontrol"
+data-reference-type="ref" data-reference="sec:poscontrol">5.2</a>).
+Industry, Wikidata and concept relations are cheap to collect, so their
+equivalence to placebos bears on attribution and on where modelling
+effort pays off.</p>
 <h4 id="recommendations">Recommendations</h4>
 <p>We recommend that relational forecasting papers report, alongside the
 sequence-only baseline, a random placebo and a label-permutation placebo
@@ -1860,16 +1876,17 @@ published stock forecasters, they show no detectable forecasting value
 of the curated links over random graphs with the same number of links in
 any model-market cell, and for RSR none on a second test year either. No
 model forecasts detectably better with its graph than without cross-firm
-links, and the one model that gains over its sequence-only base, HIST,
-keeps at least three quarters of that gain with a random concept graph,
-on its published test period, on a second one and on a second stock
-universe; its gain does not come from the predefined concepts, and a
-version of HIST that learns relational signals along its concepts finds
-no value in them either. On NYSE an arbitrary membership of the same
-shape as the industry graph forecasts worse than the real one, an effect
-that weakens under a stricter training split and does not recur in a
-second test year, while the industry graph adds nothing over a graph
-without cross-firm links.</p>
+links after correction, and the one model that gains over its
+sequence-only base, HIST, keeps at least three quarters of that gain
+with a random concept graph, on its published test period, on a second
+one and on a second stock universe; at most 17% of its gain can come
+from the predefined concepts, and a version of HIST that learns
+relational signals along its concepts finds no value in them either. On
+NYSE an arbitrary membership of the same shape as the industry graph
+forecasts worse than the real one, an effect that weakens under a
+stricter training split and does not recur in a second test year, while
+the industry graph adds nothing over a graph without cross-firm
+links.</p>
 <p>A planted-signal control separates two reasons: RSR converts a strong
 planted neighbour signal into a detectable gain, so it draws no gain
 above the test’s resolution from its published graphs, while HIST and
@@ -4543,6 +4560,17 @@ class="math inline">\(-\)</span>0.0035, 0.0015]</td>
 <td style="text-align: right;">0.0123</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">Member routing</td>
+<td style="text-align: left;">minus full HIST, real concepts</td>
+<td style="text-align: right;">0.0625</td>
+<td style="text-align: right;"><span
+class="math inline">\(-\)</span>0.0035</td>
+<td style="text-align: right;">[<span
+class="math inline">\(-\)</span>0.0068, <span
+class="math inline">\(-\)</span>0.0004]</td>
+<td style="text-align: right;">0.0063</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">Minimal graph model</td>
 <td style="text-align: left;">real minus random concepts</td>
 <td style="text-align: right;">0.0592</td>
@@ -4552,7 +4580,7 @@ class="math inline">\(-\)</span>0.0001</td>
 class="math inline">\(-\)</span>0.0021, 0.0017]</td>
 <td style="text-align: right;">0.0018</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Minimal graph model</td>
 <td style="text-align: left;">real concepts minus LSTM</td>
 <td style="text-align: right;">0.0592</td>
@@ -4560,7 +4588,7 @@ class="math inline">\(-\)</span>0.0021, 0.0017]</td>
 <td style="text-align: right;">[0.0014, 0.0080]</td>
 <td style="text-align: right;">0.0074</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Minimal graph model</td>
 <td style="text-align: left;">random concepts minus LSTM</td>
 <td style="text-align: right;">0.0593</td>
@@ -4568,7 +4596,7 @@ class="math inline">\(-\)</span>0.0021, 0.0017]</td>
 <td style="text-align: right;">[0.0018, 0.0080]</td>
 <td style="text-align: right;">0.0075</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">HIST</td>
 <td style="text-align: left;">real minus random concepts</td>
 <td style="text-align: right;">0.0661</td>
